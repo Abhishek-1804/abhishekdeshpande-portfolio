@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Anthropic's new timeline: pretraining of its next model moved from November 2026 to January 2027 at the earliest, a delay of at least six weeks. After training, Anthropic will wait 14 days before using the model to help build future AI. Amodei asks Congress for a 60 to 90 day legal wait that a regulator could extend.">
+  <title>Anthropic: the delay and the self-improvement wait</title>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="30" font-size="16" font-weight="700" fill="#f5f5f5">1. The training delay</text>
+
+    <line x1="80" y1="90" x2="760" y2="90" stroke="#4b4f60" stroke-width="2"/>
+    <circle cx="120" cy="90" r="7" fill="#9ca0b0"/>
+    <text x="120" y="74" text-anchor="middle" fill="#f5f5f5">Nov 2026</text>
+    <text x="120" y="114" text-anchor="middle" font-size="11" fill="#9ca0b0">old pretraining plan</text>
+    <text x="120" y="128" text-anchor="middle" font-size="11" fill="#9ca0b0">❌ skipped</text>
+
+    <rect x="140" y="84" width="300" height="12" rx="4" fill="#facc15" fill-opacity="0.35"/>
+    <text x="290" y="56" text-anchor="middle" font-size="11" fill="#facc15">≥ 6 weeks: lock down weights + alignment</text>
+
+    <circle cx="460" cy="90" r="7" fill="#4ade80"/>
+    <text x="460" y="74" text-anchor="middle" fill="#f5f5f5">Jan 2027</text>
+    <text x="460" y="114" text-anchor="middle" font-size="11" fill="#9ca0b0">earliest new start</text>
+    <text x="460" y="128" text-anchor="middle" font-size="11" fill="#9ca0b0">(can slip further)</text>
+
+    <circle cx="700" cy="90" r="7" fill="#c084fc"/>
+    <text x="700" y="74" text-anchor="middle" fill="#f5f5f5">later</text>
+    <text x="700" y="114" text-anchor="middle" font-size="11" fill="#9ca0b0">model finishes</text>
+    <text x="700" y="128" text-anchor="middle" font-size="11" fill="#9ca0b0">training</text>
+
+    <text x="30" y="180" font-size="16" font-weight="700" fill="#f5f5f5">2. Wait before the model helps build the next AI</text>
+    <text x="30" y="200" font-size="11" fill="#9ca0b0">bar width = days · 1 day = 6px</text>
+    <line x1="250" y1="212" x2="250" y2="320" stroke="#4b4f60"/>
+
+    <text x="30" y="238">Anthropic, now</text>
+    <text x="30" y="254" font-size="11" fill="#9ca0b0">voluntary experiment</text>
+    <rect x="250" y="226" width="84" height="28" rx="4" fill="#4ade80"/>
+    <text x="344" y="245" fill="#f5f5f5">14 days</text>
+
+    <text x="30" y="294">Proposed law</text>
+    <text x="30" y="310" font-size="11" fill="#9ca0b0">regulator can extend</text>
+    <rect x="250" y="282" width="360" height="28" rx="4" fill="#60a5fa"/>
+    <rect x="610" y="282" width="180" height="28" rx="4" fill="#60a5fa" fill-opacity="0.35" stroke="#60a5fa" stroke-dasharray="5 4"/>
+    <text x="430" y="301" fill="#1b1d27" font-weight="700" text-anchor="middle">60 days</text>
+    <text x="700" y="301" fill="#f5f5f5" text-anchor="middle">→ 90 days</text>
+  </g>
+</svg>
