@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="How AWS Greenlight works. You write rules in plain English. Greenlight turns them into Dogwood policy code, then checks the policy with validation, simulation and automated-reasoning proofs before it goes live. At run time, every tool call from an agent such as Claude Code, Codex or Kiro passes through the Greenlight gate, which runs outside the agent. Allowed calls reach the tool. Calls that break a rule are blocked, and the agent cannot edit the rules.">
+  <title>AWS Greenlight: rules in, tool calls checked</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca0b0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="320" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="30" font-size="11" fill="#9ca0b0">SETUP (once)</text>
+    <rect x="30" y="42" width="200" height="64" rx="8" fill="#252836" stroke="#4b4f60"/>
+    <text x="130" y="68" text-anchor="middle" fill="#f5f5f5">📝 Your rules</text>
+    <text x="130" y="88" text-anchor="middle" font-size="11" fill="#9ca0b0">"no refunds over $500"</text>
+
+    <rect x="300" y="42" width="220" height="64" rx="8" fill="#252836" stroke="#4b4f60"/>
+    <text x="410" y="68" text-anchor="middle" fill="#f5f5f5">Dogwood policy</text>
+    <text x="410" y="88" text-anchor="middle" font-size="11" fill="#9ca0b0">open-source policy code</text>
+
+    <rect x="590" y="42" width="200" height="64" rx="8" fill="#252836" stroke="#60a5fa"/>
+    <text x="690" y="68" text-anchor="middle" fill="#f5f5f5">🧮 math checks</text>
+    <text x="690" y="88" text-anchor="middle" font-size="11" fill="#9ca0b0">validate · simulate · prove</text>
+
+    <line x1="232" y1="74" x2="296" y2="74" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="522" y1="74" x2="586" y2="74" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M690,108 L690,140 L410,140 L410,176" fill="none" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="550" y="134" text-anchor="middle" font-size="11" fill="#9ca0b0">policy goes live</text>
+
+    <text x="30" y="168" font-size="11" fill="#9ca0b0">RUN TIME (every tool call)</text>
+    <rect x="30" y="182" width="200" height="88" rx="8" fill="#252836" stroke="#4b4f60"/>
+    <text x="130" y="212" text-anchor="middle" fill="#f5f5f5">🤖 Agent</text>
+    <text x="130" y="232" text-anchor="middle" font-size="11" fill="#9ca0b0">Claude Code · Codex</text>
+    <text x="130" y="248" text-anchor="middle" font-size="11" fill="#9ca0b0">Kiro · your own</text>
+
+    <rect x="300" y="180" width="220" height="92" rx="8" fill="#252836" stroke="#facc15" stroke-width="2"/>
+    <text x="410" y="212" text-anchor="middle" fill="#f5f5f5" font-weight="700">🚦 Greenlight gate</text>
+    <text x="410" y="234" text-anchor="middle" font-size="11" fill="#9ca0b0">runs OUTSIDE the agent</text>
+    <text x="410" y="250" text-anchor="middle" font-size="11" fill="#9ca0b0">agent can't touch the rules</text>
+
+    <line x1="232" y1="226" x2="296" y2="226" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="264" y="218" text-anchor="middle" font-size="10" fill="#9ca0b0">tool call</text>
+
+    <rect x="590" y="176" width="200" height="44" rx="8" fill="#4ade80" fill-opacity="0.15" stroke="#4ade80"/>
+    <text x="690" y="203" text-anchor="middle" fill="#f5f5f5">✅ allowed → tool runs</text>
+    <rect x="590" y="232" width="200" height="44" rx="8" fill="#f87171" fill-opacity="0.15" stroke="#f87171"/>
+    <text x="690" y="259" text-anchor="middle" fill="#f5f5f5">❌ rule broken → blocked</text>
+
+    <line x1="522" y1="212" x2="586" y2="200" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="522" y1="242" x2="586" y2="254" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+
+    <text x="410" y="304" text-anchor="middle" font-size="11" fill="#9ca0b0">⚠️ the proof only covers the rules you wrote</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Vendor-reported coding scores, Amazon Ergo versus Kimi K3.1 Pro. Amazon's internal AI SWE test: Ergo 65.4, Kimi 58.6. DeepSWE: Ergo 74.2, Kimi 77.9. Terminal-Bench 4.0: Ergo 46.2, Kimi 63.3.">
+  <title>Ergo vs Kimi K3.1 Pro: vendor-reported coding scores</title>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="32" font-size="16" font-weight="700" fill="#f5f5f5">Ergo vs Kimi K3.1 Pro (higher = better)</text>
+    <text x="30" y="52" font-size="11" fill="#9ca0b0">scores from Amazon's own tables · not independently verified</text>
+
+    <rect x="30" y="68" width="14" height="14" rx="3" fill="#3b82f6"/>
+    <text x="52" y="80">Amazon Ergo</text>
+    <rect x="170" y="68" width="14" height="14" rx="3" fill="#d97706"/>
+    <text x="192" y="80">Kimi K3.1 Pro</text>
+
+    <line x1="250" y1="100" x2="250" y2="306" stroke="#4b4f60"/>
+    <g stroke="#2c2f3c" stroke-dasharray="3 4">
+      <line x1="360" y1="100" x2="360" y2="306"/>
+      <line x1="470" y1="100" x2="470" y2="306"/>
+      <line x1="580" y1="100" x2="580" y2="306"/>
+      <line x1="690" y1="100" x2="690" y2="306"/>
+    </g>
+    <g font-size="10" fill="#9ca0b0" text-anchor="middle">
+      <text x="250" y="322">0</text><text x="360" y="322">25</text><text x="470" y="322">50</text><text x="580" y="322">75</text><text x="690" y="322">100</text>
+    </g>
+
+    <text x="30" y="124" fill="#f5f5f5">AI SWE</text>
+    <text x="30" y="140" font-size="11" fill="#9ca0b0">Amazon's in-house test</text>
+    <rect x="250" y="108" width="287.8" height="18" rx="4" fill="#3b82f6"/>
+    <text x="545.8" y="122">65.4 🏆</text>
+    <rect x="250" y="128" width="257.8" height="18" rx="4" fill="#d97706"/>
+    <text x="515.8" y="142">58.6</text>
+
+    <text x="30" y="190" fill="#f5f5f5">DeepSWE</text>
+    <rect x="250" y="174" width="326.5" height="18" rx="4" fill="#3b82f6"/>
+    <text x="584.5" y="188">74.2</text>
+    <rect x="250" y="194" width="342.8" height="18" rx="4" fill="#d97706"/>
+    <text x="600.8" y="208">77.9 🏆</text>
+
+    <text x="30" y="256" fill="#f5f5f5">Terminal-Bench 4.0</text>
+    <rect x="250" y="240" width="203.3" height="18" rx="4" fill="#3b82f6"/>
+    <text x="461.3" y="254">46.2</text>
+    <rect x="250" y="260" width="278.5" height="18" rx="4" fill="#d97706"/>
+    <text x="536.5" y="274">63.3 🏆</text>
+  </g>
+</svg>
