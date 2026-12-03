@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Nvidia Kyber Galaxy compared with a ground-based Vera Rubin NVL72 rack. Both have 72 Rubin GPUs and 36 Vera CPUs linked by NVLink. Nvidia says Kyber Galaxy fits that compute into about one-third of the mass and volume, roughly 500 kilograms. It swaps heavy cable cartridges for a single circuit-board midplane, adds radiation tolerance, and is cooled by liquid loops and deployable radiators. It is planned to fly on SpaceX Starmind satellites in low Earth orbit in 2027.">
+  <title>Kyber Galaxy vs a ground NVL72 rack</title>
+  <rect x="0" y="0" width="820" height="330" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="34" font-size="15" fill="#f5f5f5" font-weight="700">Same compute, about ⅓ the mass and volume</text>
+    <text x="30" y="54" font-size="11" fill="#9ca0b0">Nvidia's own figures · both racks: 72 Rubin GPUs + 36 Vera CPUs over NVLink</text>
+
+    <!-- ground rack -->
+    <text x="140" y="86" text-anchor="middle" font-size="11" fill="#9ca0b0">ON EARTH</text>
+    <rect x="80" y="96" width="120" height="180" rx="6" fill="#252836" stroke="#4b4f60"/>
+    <g stroke="#4b4f60">
+      <line x1="90" y1="118" x2="190" y2="118"/><line x1="90" y1="140" x2="190" y2="140"/>
+      <line x1="90" y1="162" x2="190" y2="162"/><line x1="90" y1="184" x2="190" y2="184"/>
+      <line x1="90" y1="206" x2="190" y2="206"/><line x1="90" y1="228" x2="190" y2="228"/>
+      <line x1="90" y1="250" x2="190" y2="250"/>
+    </g>
+    <text x="140" y="298" text-anchor="middle" fill="#f5f5f5">Vera Rubin NVL72</text>
+    <text x="140" y="316" text-anchor="middle" font-size="11" fill="#9ca0b0">mass + volume = 1×</text>
+
+    <!-- arrow -->
+    <text x="282" y="180" text-anchor="middle" font-size="22" fill="#9ca0b0">→</text>
+    <text x="282" y="204" text-anchor="middle" font-size="10" fill="#9ca0b0">shrink</text>
+
+    <!-- space rack -->
+    <text x="420" y="86" text-anchor="middle" font-size="11" fill="#9ca0b0">IN ORBIT</text>
+    <rect x="380" y="216" width="80" height="60" rx="6" fill="#252836" stroke="#facc15" stroke-width="2"/>
+    <rect x="338" y="234" width="36" height="24" rx="2" fill="#60a5fa" fill-opacity="0.25" stroke="#60a5fa"/>
+    <rect x="466" y="234" width="36" height="24" rx="2" fill="#60a5fa" fill-opacity="0.25" stroke="#60a5fa"/>
+    <line x1="374" y1="246" x2="380" y2="246" stroke="#60a5fa"/><line x1="460" y1="246" x2="466" y2="246" stroke="#60a5fa"/>
+    <text x="420" y="251" text-anchor="middle" font-size="16">🛰️</text>
+    <text x="420" y="298" text-anchor="middle" fill="#f5f5f5">Kyber Galaxy</text>
+    <text x="420" y="316" text-anchor="middle" font-size="11" fill="#9ca0b0">≈ ⅓ · about 500 kg</text>
+
+    <!-- what changed -->
+    <rect x="550" y="80" width="244" height="210" rx="8" fill="#252836" stroke="#4b4f60"/>
+    <text x="566" y="104" font-size="11" fill="#9ca0b0">WHAT CHANGED FOR SPACE</text>
+    <text x="566" y="132">🔌 cables → one midplane</text>
+    <text x="566" y="160">☢️ radiation tolerant</text>
+    <text x="566" y="188">💧 liquid loops +</text>
+    <text x="590" y="206" font-size="12" fill="#9ca0b0">deployable radiators</text>
+    <text x="566" y="234">☀️ solar-powered sats</text>
+    <text x="566" y="262">🚀 first flights: 2027</text>
+  </g>
+</svg>
