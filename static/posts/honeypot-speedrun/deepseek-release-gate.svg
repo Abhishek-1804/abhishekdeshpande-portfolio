@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 336" width="820" height="336" role="img" aria-label="DeepSeek's new release gate, simplified. A new model is tested with server-side safeguards turned off, in four risk areas: cyber offense, chemical or biological threats, manipulative misuse, and loss of control. If it is not at frontier level in any risk area, open weights ship as usual. If it is frontier level and a red-line analysis shows a documented safety margin, open weights can still ship. If not, the model is likely API-only, at least at first. Existing models like DeepSeek V4 and V4.1 Flash stay downloadable under the MIT license.">
+  <title>DeepSeek's release gate, simplified</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca0b0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="336" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="34" font-size="15" fill="#f5f5f5" font-weight="700">🚪 DeepSeek's new open-weights gate (simplified)</text>
+    <text x="30" y="54" font-size="11" fill="#9ca0b0">tested with server-side safeguards OFF, because downloaded weights don't have any</text>
+
+    <rect x="30" y="110" width="180" height="110" rx="8" fill="#252836" stroke="#60a5fa" stroke-width="2"/>
+    <text x="120" y="134" text-anchor="middle" fill="#f5f5f5" font-weight="700">🧪 new model</text>
+    <text x="120" y="156" text-anchor="middle" font-size="11" fill="#9ca0b0">checked in 4 areas:</text>
+    <text x="120" y="174" text-anchor="middle" font-size="11">cyber · chem/bio</text>
+    <text x="120" y="190" text-anchor="middle" font-size="11">manipulation</text>
+    <text x="120" y="206" text-anchor="middle" font-size="11">loss of control</text>
+
+    <rect x="250" y="135" width="180" height="60" rx="8" fill="#252836" stroke="#facc15" stroke-width="2"/>
+    <text x="340" y="161" text-anchor="middle" fill="#f5f5f5" font-weight="700">frontier-level</text>
+    <text x="340" y="179" text-anchor="middle" fill="#f5f5f5" font-weight="700">in any area?</text>
+    <line x1="212" y1="165" x2="246" y2="165" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+
+    <path d="M432,150 L490,150 L490,96 L556,96" fill="none" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="500" y="88" font-size="11" fill="#9ca0b0">no</text>
+    <rect x="560" y="74" width="230" height="44" rx="8" fill="#4ade80" fill-opacity="0.12" stroke="#4ade80" stroke-width="2"/>
+    <text x="675" y="101" text-anchor="middle" fill="#f5f5f5">📦 open weights, as usual</text>
+
+    <line x1="340" y1="197" x2="340" y2="226" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="350" y="216" font-size="11" fill="#9ca0b0">yes</text>
+    <rect x="250" y="230" width="180" height="60" rx="8" fill="#252836" stroke="#facc15" stroke-width="2"/>
+    <text x="340" y="256" text-anchor="middle" fill="#f5f5f5" font-weight="700">safety margin</text>
+    <text x="340" y="274" text-anchor="middle" fill="#f5f5f5" font-weight="700">documented?</text>
+
+    <path d="M432,248 L490,248 L490,196 L556,196" fill="none" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="500" y="188" font-size="11" fill="#9ca0b0">yes</text>
+    <rect x="560" y="174" width="230" height="44" rx="8" fill="#4ade80" fill-opacity="0.12" stroke="#4ade80" stroke-width="2"/>
+    <text x="675" y="201" text-anchor="middle" fill="#f5f5f5">✅ weights can still ship</text>
+
+    <line x1="432" y1="274" x2="556" y2="274" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="500" y="266" font-size="11" fill="#9ca0b0">no</text>
+    <rect x="560" y="252" width="230" height="44" rx="8" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-width="2"/>
+    <text x="675" y="279" text-anchor="middle" fill="#f5f5f5" font-size="12">🔒 likely API-only, at first</text>
+
+    <text x="30" y="318" font-size="11" fill="#9ca0b0">V4 and V4.1 Flash stay downloadable (MIT license)</text>
+  </g>
+</svg>
