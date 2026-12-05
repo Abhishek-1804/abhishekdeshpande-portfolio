@@ -1,6 +1,6 @@
 [tools]
 # Keep in sync with HUGO_VERSION in .github/workflows/hugo.yaml
-hugo-extended = "0.147.0"
+hugo-extended = "0.171.0"
 
 [tasks.dev]
 description = "Run the dev server with drafts at http://localhost:1313"

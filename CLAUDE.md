@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website built with Hugo (v0.147.0+) using the PaperMod theme as a git submodule. The site is deployed to GitHub Pages via automated workflows and is accessible at https://abhishekdp.com.
+This is a personal portfolio website built with Hugo (v0.158.0+, pinned to 0.171.0 in mise.toml) using the PaperMod theme as a git submodule. The site is deployed to GitHub Pages via automated workflows and is accessible at https://abhishekdp.com.
 
 ## Development Commands
 
@@ -89,7 +89,7 @@ Key configuration aspects:
 
 The site uses GitHub Actions for automated deployment to GitHub Pages:
 - **Workflow**: `.github/workflows/hugo.yaml`
-- **Hugo Version**: 0.147.0 (extended version)
+- **Hugo Version**: 0.171.0 (extended version); keep in sync with `mise.toml`
 - **Trigger**: Pushes to `main` branch or manual workflow dispatch
 - **Build Process**:
   1. Checks out repo with submodules
