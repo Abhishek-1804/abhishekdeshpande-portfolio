@@ -1,0 +1,20 @@
+[tools]
+# Keep in sync with HUGO_VERSION in .github/workflows/hugo.yaml
+hugo-extended = "0.147.0"
+
+[tasks.dev]
+description = "Run the dev server with drafts at http://localhost:1313"
+run = "hugo server --buildDrafts"
+
+[tasks.build]
+description = "Production build into ./public (same flags as the deploy)"
+run = "hugo --gc --minify"
+
+[tasks.post]
+description = "Create a new blog post: mise run post <name>"
+usage = 'arg "<name>" help="File name without .md, e.g. docker-essentials"'
+run = 'hugo new "posts/${usage_name}.md"'
+
+[tasks.theme-update]
+description = "Update the PaperMod theme submodule"
+run = "git submodule update --remote --merge"
