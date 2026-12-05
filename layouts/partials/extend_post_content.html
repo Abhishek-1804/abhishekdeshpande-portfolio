@@ -1,0 +1,4 @@
+{{- /* PaperMod hook: after the post body on single pages. Shows the newsletter box on blog posts. */ -}}
+{{- if and (eq .Section "posts") site.Params.buttondown }}
+{{- partial "newsletter.html" . }}
+{{- end }}

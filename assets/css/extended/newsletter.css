@@ -1,0 +1,54 @@
+/* Buttondown signup box shown under blog posts (layouts/partials/newsletter.html). */
+.newsletter {
+    margin-top: 40px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+}
+
+.newsletter-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.newsletter-text {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--secondary);
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.newsletter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: var(--primary);
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.newsletter-form button {
+    padding: 8px 18px;
+    font-size: 15px;
+    color: var(--theme);
+    background: var(--primary);
+    border-radius: var(--radius);
+    cursor: pointer;
+}

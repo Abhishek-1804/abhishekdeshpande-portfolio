@@ -83,6 +83,13 @@ Key configuration aspects:
 1. `layouts/partials/extend_head.html` - PaperMod's hook partial, included in `<head>` on every page; includes the analytics partial when the `goatcounter` param is set
 2. `layouts/partials/analytics.html` - Contains the GoatCounter script
 
+**Newsletter (Buttondown)**: A signup box appears under every blog post (only the `posts` section):
+1. `layouts/partials/extend_post_content.html` - PaperMod's hook after the post body; includes the newsletter partial when the `buttondown` param is set
+2. `layouts/partials/newsletter.html` - The signup form, posting to Buttondown with the `buttondown` username from hugo.yaml
+3. `assets/css/extended/newsletter.css` - Its styling (uses the theme's colour variables, so it follows light/dark)
+
+Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-email, set up in Buttondown's settings).
+
 **Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Launching Soon, Archives, Search, and external Stats link.
 
 ## Deployment

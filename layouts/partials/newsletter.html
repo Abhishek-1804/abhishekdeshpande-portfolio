@@ -1,0 +1,13 @@
+{{- /* Buttondown signup box. Username comes from params.buttondown in hugo.yaml. */ -}}
+{{- with site.Params.buttondown }}
+<div class="newsletter">
+  <p class="newsletter-title">Get new posts by email</p>
+  <p class="newsletter-text">A short weekly email with what I wrote. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post" target="_blank" class="newsletter-form">
+    <label for="bd-email" class="newsletter-label">Email address</label>
+    <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
+    <input type="hidden" value="1" name="embed">
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+{{- end }}

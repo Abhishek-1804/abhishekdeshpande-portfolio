@@ -42,6 +42,7 @@ params:
   tocopen: false
 
   goatcounter: "abhishek"
+  buttondown: "abhishekdeshpande" # Buttondown username; shows the signup box under blog posts
 
   assets:
     # disableHLJS: true # to disable highlight.js
@@ -72,6 +73,8 @@ params:
         url: "https://drive.google.com/file/d/1Z0g-mcGxI1uOAOPPMJjPJ26FwhIdPU84/view?usp=drive_link"
       - name: Blog
         url: posts
+      - name: Newsletter
+        url: "https://buttondown.com/abhishekdeshpande"
 
   # home-info mode
   homeInfoParams:
