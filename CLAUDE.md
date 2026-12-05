@@ -58,7 +58,7 @@ git submodule update --remote --merge
   - **icons/**: Site icons
 
 - **layouts/**: Custom template overrides for PaperMod theme
-  - **_default/baseof.html**: Base template override with GoatCounter analytics integration
+  - **partials/extend_head.html**: PaperMod's `<head>` hook; includes GoatCounter analytics
   - **partials/analytics.html**: GoatCounter analytics script
 
 - **themes/PaperMod/**: Git submodule for the PaperMod theme
@@ -80,10 +80,10 @@ Key configuration aspects:
 ### Custom Implementations
 
 **Analytics Integration**: Custom GoatCounter integration is implemented via:
-1. `layouts/_default/baseof.html` - Conditionally includes analytics partial when `goatcounter` param is set
+1. `layouts/partials/extend_head.html` - PaperMod's hook partial, included in `<head>` on every page; includes the analytics partial when the `goatcounter` param is set
 2. `layouts/partials/analytics.html` - Contains the GoatCounter script
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Archives, Search, and external Stats link.
+**Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Launching Soon, Archives, Search, and external Stats link.
 
 ## Deployment
 
@@ -153,3 +153,5 @@ To override PaperMod theme templates:
 3. Modify as needed - Hugo will use the local version over the theme version
 
 Avoid modifying files directly in `themes/PaperMod/` as it's a git submodule and changes will be lost on updates.
+
+Prefer PaperMod's hook partials (`layouts/partials/extend_head.html`, `extend_footer.html`) over copying whole templates such as `_default/baseof.html`: a copied template shadows the theme's version, so theme updates never reach it and it can break when the theme renames partials.
