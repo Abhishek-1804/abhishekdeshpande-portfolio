@@ -53,7 +53,7 @@ git submodule update --remote --merge
   - **search.md**: Search functionality page
 
 - **static/**: Static assets served directly
-  - **me.jpeg**: Profile image
+  - **me-animated.png**: Profile image (also the preview image for shared links)
   - **posts/**: Assets for blog posts (images, diagrams, etc.)
   - **icons/**: Site icons
 

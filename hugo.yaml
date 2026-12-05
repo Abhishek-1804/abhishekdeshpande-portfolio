@@ -20,7 +20,7 @@ params:
   keywords: [Blog, Portfolio, PaperMod, Resume]
   author: Abhishek Deshpande
   # author: ["Me", "You"] # multiple authors
-  # images: ["<link or path of image for opengraph, twitter-cards>"]
+  images: ["me-animated.png"] # preview image for shared links
   DateFormat: "January 2, 2006"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
@@ -61,7 +61,7 @@ params:
     enabled: true # needs to be explicitly set
     title: Abhishek Deshpande
     subtitle: "Hey there!"
-    imageUrl: "me.jpeg"
+    imageUrl: "me-animated.png"
     imageWidth: 150
     imageHeight: 150
     imageTitle: Me

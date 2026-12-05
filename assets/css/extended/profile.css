@@ -1,0 +1,6 @@
+/* Keep the portrait's proportions inside the round 150x150 profile frame
+   (the theme sets a fixed size with no object-fit), framed on the face. */
+.profile img {
+    object-fit: cover;
+    object-position: 50% 20%;
+}
