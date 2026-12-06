@@ -10,7 +10,7 @@
     <title>{{ site.Params.author }}'s blog</title>
     <link>{{ .Permalink }}</link>
     <description>New posts from {{ site.BaseURL }}</description>
-    <language>{{ site.Language.LanguageCode | default "en-us" }}</language>
+    <language>{{ site.Language.Locale | default "en-us" }}</language>
     {{- with .OutputFormats.Get "newsletter" }}
     <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
     {{- end }}
