@@ -46,7 +46,7 @@ git submodule update --remote --merge
 
 - **content/**: All markdown content organized by section
   - **posts/**: Blog posts with frontmatter metadata
-  - **portfolio/**: Portfolio page (index.md contains skills, work experience, projects)
+  - **about/**: About Me page at /about/ (skills, work experience, projects); /portfolio/ redirects here
   - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
   - **search.md**: Search functionality page
@@ -71,7 +71,7 @@ git submodule update --remote --merge
 Key configuration aspects:
 - **Base URL**: abhishekdp.com
 - **Theme**: PaperMod (submodule)
-- **Profile Mode**: Enabled with custom buttons (Portfolio, Resume, Blog)
+- **Profile Mode**: Enabled with custom buttons (About Me, Resume, Blog, Newsletter)
 - **Features**: Search (uses Fuse.js), RSS, reading time, share buttons, code copy, TOC
 - **Analytics**: GoatCounter integration (abhishek.goatcounter.com)
 - **Output Formats**: HTML, RSS, and JSON (for search functionality)
@@ -94,7 +94,7 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 2. `layouts/partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Side Quests (defined in `content/side-quests/_index.md`), Archives, Search, and external Stats link.
+**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Blog, Side Quests (defined in `content/side-quests/_index.md`), Archives, Search, and external Stats link.
 
 ## Deployment
 
