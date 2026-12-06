@@ -25,8 +25,7 @@ hugo --gc --minify
 # Create a new blog post
 hugo new posts/post-name.md
 
-# Create a new project page
-hugo new projects/project-name.md
+# Add a Side Quests project: a new file in content/side-quests/ (copy chess-rs.md)
 ```
 
 ### Theme Management
@@ -48,7 +47,7 @@ git submodule update --remote --merge
 - **content/**: All markdown content organized by section
   - **posts/**: Blog posts with frontmatter metadata
   - **portfolio/**: Portfolio page (index.md contains skills, work experience, projects)
-  - **projects/**: Individual project pages
+  - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
   - **search.md**: Search functionality page
 
@@ -90,7 +89,12 @@ Key configuration aspects:
 
 Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-email, set up in Buttondown's settings).
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Launching Soon, Archives, Search, and external Stats link.
+**Side Quests page**: A custom section layout, not the theme's card list:
+1. `layouts/side-quests/list.html` - Each project as a full-width "quest" entry, newest first
+2. `layouts/partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
+3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
+
+**Menu Structure**: Main navigation defined in hugo.yaml includes Home, Portfolio, Blog, Side Quests (defined in `content/side-quests/_index.md`), Archives, Search, and external Stats link.
 
 ## Deployment
 

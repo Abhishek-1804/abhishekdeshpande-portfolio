@@ -1,0 +1,106 @@
+{{- /* Side Quests: each project is a full-width "quest" entry, not a clickable card.
+       Project details live in the front matter of content/side-quests/<name>.md. */ -}}
+{{- define "main" }}
+<div class="sq">
+  <header class="sq-header">
+    {{- partial "breadcrumbs.html" . }}
+    <p class="sq-eyebrow"><span class="sq-prompt">~/</span>side-quests</p>
+    <h1 class="sq-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="sq-lede">{{ . | markdownify }}</p>
+    {{- end }}
+  </header>
+
+  {{- range $i, $p := .RegularPages.ByDate.Reverse }}
+  {{- $n := add $i 1 }}
+  <article class="sq-quest" id="{{ $p.File.ContentBaseName | urlize }}"
+    {{- with $p.Params.accent }} style="--sq-accent: {{ . | safeCSS }}"{{ end }}>
+    <div class="sq-visual">
+      {{- with $p.Params.board }}
+      {{- partial "side-quests/board.html" . }}
+      {{- end }}
+    </div>
+
+    <div class="sq-body">
+      <p class="sq-meta">
+        <span class="sq-num">Quest {{ printf "%02d" $n }}</span>
+        {{- with $p.Params.status }}
+        <span class="sq-status"><span class="sq-dot" aria-hidden="true"></span>{{ . }}</span>
+        {{- end }}
+      </p>
+      <h2 class="sq-name">{{ $p.Title }}</h2>
+      {{- with $p.Params.tagline }}
+      <p class="sq-tagline">{{ . }}</p>
+      {{- end }}
+      <div class="sq-story">{{ $p.Content }}</div>
+
+      {{- with $p.Params.stack }}
+      <ul class="sq-stack" aria-label="Built with">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+
+      <div class="sq-actions">
+        {{- with $p.Params.download }}
+        <a class="sq-btn sq-btn-primary" href="{{ . }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
+          </svg>
+          Download
+        </a>
+        {{- else }}
+        <span class="sq-btn sq-btn-soon" aria-disabled="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          Download coming soon
+        </span>
+        {{- end }}
+        {{- with $p.Params.repo }}
+        <a class="sq-btn" href="{{ . }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+          </svg>
+          Source
+        </a>
+        {{- end }}
+        {{- with $p.Params.platforms }}
+        <span class="sq-platforms">{{ delimit . " · " }}</span>
+        {{- end }}
+      </div>
+    </div>
+
+    {{- with $p.Params.stats }}
+    <dl class="sq-stats">
+      {{- range . }}
+      <div class="sq-stat">
+        <dt>{{ .label }}</dt>
+        <dd>{{ .value }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+
+    {{- with $p.Params.features }}
+    <ul class="sq-features">
+      {{- range . }}
+      <li><span class="sq-glyph" aria-hidden="true">{{ .glyph }}</span>{{ .text }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+
+    {{- with $p.Params.note }}
+    <p class="sq-note">{{ . }}</p>
+    {{- end }}
+  </article>
+  {{- end }}
+
+  <p class="sq-next" aria-label="More side quests coming">
+    <span class="sq-prompt">$</span> git init next-side-quest<span class="sq-cursor" aria-hidden="true"></span>
+  </p>
+</div>
+{{- end }}

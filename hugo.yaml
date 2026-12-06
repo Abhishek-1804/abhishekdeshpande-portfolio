@@ -141,7 +141,7 @@ menu:
       name: Blog
       url: posts/
       weight: 3
-    # "Launching Soon" (weight 4) is defined in content/launches/_index.md,
+    # "Side Quests" (weight 4) is defined in content/side-quests/_index.md,
     # so it only shows while that page is published.
     - identifier: archives
       name: Archives

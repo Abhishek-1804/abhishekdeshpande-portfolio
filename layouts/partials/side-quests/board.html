@@ -1,0 +1,51 @@
+{{- /* A chessboard drawn from a FEN, with an evaluation bar.
+       Context: the "board" front matter map (fen, lastMove, check, caption). */ -}}
+{{- $placement := index (split .fen " ") 0 }}
+{{- $glyphs := dict "k" "♚" "q" "♛" "r" "♜" "b" "♝" "n" "♞" "p" "♟" }}
+{{- $names := dict "k" "king" "q" "queen" "r" "rook" "b" "bishop" "n" "knight" "p" "pawn" }}
+{{- $files := split "abcdefgh" "" }}
+{{- $last := .lastMove | default slice }}
+{{- $check := .check | default "" }}
+{{- /* The last move's piece slides in from its origin square: --dx/--dy count squares. */}}
+{{- $to := "" }}{{ $dx := 0 }}{{ $dy := 0 }}
+{{- if eq (len $last) 2 }}
+{{- $fileIdx := dict "a" 0 "b" 1 "c" 2 "d" 3 "e" 4 "f" 5 "g" 6 "h" 7 }}
+{{- $from := index $last 0 }}{{ $to = index $last 1 }}
+{{- $dx = sub (index $fileIdx (substr $from 0 1)) (index $fileIdx (substr $to 0 1)) }}
+{{- $dy = sub (int (substr $to 1 1)) (int (substr $from 1 1)) }}
+{{- end }}
+<figure class="sq-board-wrap">
+  <div class="sq-board-frame">
+    <div class="sq-eval" aria-hidden="true"><span>M</span></div>
+    <div class="sq-board" role="img" aria-label="Chess position: {{ .fen }}">
+      {{- range $r, $row := split $placement "/" }}
+      {{- $f := 0 }}
+      {{- range split $row "" }}
+      {{- $count := 1 }}
+      {{- $piece := "" }}
+      {{- if findRE `^[1-8]$` . }}{{ $count = int . }}{{ else }}{{ $piece = . }}{{ end }}
+      {{- range seq $count }}
+      {{- $sq := printf "%s%d" (index $files $f) (sub 8 $r) }}
+      {{- $class := cond (eq (mod (add $r $f) 2) 0) "light" "dark" }}
+      {{- if in $last $sq }}{{ $class = printf "%s moved" $class }}{{ end }}
+      {{- if eq $sq $check }}{{ $class = printf "%s check" $class }}{{ end }}
+      {{- $style := "" }}
+      {{- if eq $sq $to }}{{ $class = printf "%s to" $class }}{{ $style = printf "--dx: %d; --dy: %d" $dx $dy }}{{ end }}
+      <span class="sq-square {{ $class }}" data-sq="{{ $sq }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+        {{- if eq $r 7 }}<i class="sq-coord file">{{ index $files $f }}</i>{{ end }}
+        {{- if eq $f 0 }}<i class="sq-coord rank">{{ sub 8 $r }}</i>{{ end }}
+        {{- with $piece }}
+        {{- $lower := lower . }}
+        <b class="sq-piece {{ cond (eq . $lower) "black" "white" }}" title="{{ cond (eq . $lower) "Black" "White" }} {{ index $names $lower }}">{{ index $glyphs $lower }}&#xFE0E;</b>
+        {{- end }}
+      </span>
+      {{- $f = add $f 1 }}
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+  {{- with .caption }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
