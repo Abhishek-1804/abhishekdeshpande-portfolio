@@ -5,6 +5,4 @@ menu:
   main:
     identifier: side-quests
     weight: 4
-# The section was briefly called "Launching Soon" at /launches/.
-aliases: ["/launches/"]
 ---

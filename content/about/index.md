@@ -15,8 +15,6 @@ tags:
 draft: false
 hidemeta: true
 disableShare: true
-# This page used to be "Portfolio" at /portfolio/.
-aliases: ["/portfolio/"]
 ---
 
 # Hi, I'm Abhishek Deshpande 👋

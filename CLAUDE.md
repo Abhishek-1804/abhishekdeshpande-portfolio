@@ -46,7 +46,7 @@ git submodule update --remote --merge
 
 - **content/**: All markdown content organized by section
   - **posts/**: Blog posts with frontmatter metadata
-  - **about/**: About Me page at /about/ (skills, work experience, projects); /portfolio/ redirects here
+  - **about/**: About Me page at /about/ (skills, work experience, projects)
   - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
   - **search.md**: Search functionality page
