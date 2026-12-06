@@ -46,7 +46,7 @@ git submodule update --remote --merge
 
 - **content/**: All markdown content organized by section
   - **posts/**: Blog posts with frontmatter metadata
-  - **about/**: About Me page at /about/ (skills, work experience, projects)
+  - **about/**: About Me page at /about/. Work, projects, open source, skills, education and contact links live in its front matter; the body is the intro
   - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
   - **search.md**: Search functionality page
@@ -94,6 +94,10 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 1. `layouts/side-quests/list.html` - Each project as a full-width "quest" entry, newest first
 2. `layouts/partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
+
+**About Me page**: A custom layout, not the theme's single page:
+1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button taken from the profile-mode buttons in hugo.yaml), work timeline, project cards, skills, education, contact
+2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
 **Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Blog, Side Quests (defined in `content/side-quests/_index.md`), Archives, Search, and external Stats link.
 

@@ -1,0 +1,515 @@
+/* About Me page (layouts/about/single.html). Uses the theme's colour variables,
+   so it follows light/dark; the amber accent matches the Side Quests page. */
+
+.ab {
+    --ab-accent: #d9a441;
+    --ab-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    /* Break out of the 720px reading column to up to 880px. */
+    margin-inline: calc(50% - min(440px, 50vw - var(--gap)));
+}
+
+.ab a {
+    box-shadow: none;
+}
+
+.ab-prompt {
+    color: var(--ab-accent);
+}
+
+/* ---------- Hero ---------- */
+
+.ab-hero {
+    margin: 8px 0 72px;
+}
+
+.ab-hero-grid {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 18px;
+}
+
+.ab-photo {
+    flex: none;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 50%;
+    border: 3px solid var(--ab-accent);
+    padding: 4px;
+    background: var(--theme);
+}
+
+.ab-eyebrow {
+    margin: 0 0 4px;
+    font-family: var(--ab-mono);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+}
+
+.ab-title {
+    margin: 0;
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+}
+
+.ab-wave {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: ab-wave 2.2s ease-in-out 0.6s 2;
+}
+
+.ab-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 16px;
+    color: var(--secondary);
+}
+
+.ab-now strong {
+    color: var(--primary);
+}
+
+.ab-dot {
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #3fb950;
+    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6);
+    animation: ab-pulse 2s infinite;
+}
+
+.ab-lede {
+    max-width: 640px;
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--content);
+}
+
+.ab-lede p {
+    margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.ab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.ab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary);
+    border: 1px solid var(--tertiary);
+    border-radius: 10px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ab-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.ab-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--ab-accent);
+}
+
+.ab-btn-primary {
+    color: #1d1e20;
+    background: var(--ab-accent);
+    border-color: var(--ab-accent);
+}
+
+/* ---------- Sections ---------- */
+
+.ab-section {
+    margin-bottom: 72px;
+}
+
+.ab-h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 0 28px;
+    padding-bottom: 12px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+}
+
+.ab-num {
+    font-family: var(--ab-mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ab-accent);
+}
+
+.ab-tag {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 8px;
+    font-family: var(--ab-mono);
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+    color: var(--ab-accent);
+    border: 1px solid var(--ab-accent);
+    border-radius: 999px;
+}
+
+/* ---------- Work timeline ---------- */
+
+.ab-timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 30px;
+    list-style: none;
+}
+
+.ab-timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(var(--ab-accent), var(--border) 40%);
+    border-radius: 2px;
+}
+
+.ab-job {
+    position: relative;
+    margin: 0 0 40px;
+}
+
+.ab-job:last-child {
+    margin-bottom: 0;
+}
+
+.ab-job::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--theme);
+    border: 2px solid var(--tertiary);
+}
+
+.ab-job.is-current::before {
+    background: var(--ab-accent);
+    border-color: var(--ab-accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ab-accent) 22%, transparent);
+}
+
+.ab-job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+
+.ab-job-role {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.ab-job-org {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--content);
+}
+
+.ab-job-org span {
+    font-weight: 400;
+    color: var(--secondary);
+}
+
+.ab-job-dates {
+    margin: 0;
+    font-family: var(--ab-mono);
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--secondary);
+}
+
+.ab-points {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ab-points li {
+    position: relative;
+    margin: 0 0 8px;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--content);
+}
+
+.ab-points li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--ab-accent);
+}
+
+.ab-points strong {
+    color: var(--primary);
+}
+
+/* ---------- Cards (projects, education) ---------- */
+
+.ab-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 18px;
+}
+
+.ab-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 20px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+a.ab-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ab-accent);
+    box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.35);
+}
+
+.ab-card-name {
+    margin: 0;
+    font-size: 19px;
+    color: var(--primary);
+}
+
+.ab-arrow {
+    display: inline-block;
+    color: var(--secondary);
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+a.ab-card:hover .ab-arrow {
+    transform: translate(2px, -2px);
+    color: var(--ab-accent);
+}
+
+.ab-card-text {
+    flex: 1;
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--content);
+}
+
+.ab-card-text a {
+    color: var(--ab-accent);
+    font-weight: 600;
+}
+
+.ab-card-text code {
+    font-size: 0.9em;
+}
+
+/* Open source: a wide card under the projects. */
+.ab-oss {
+    margin-top: 18px;
+    padding: 20px 22px;
+    border: 1px dashed var(--tertiary);
+    border-radius: 14px;
+}
+
+.ab-oss-label {
+    margin: 0 0 6px;
+    font-family: var(--ab-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.ab-oss .ab-card-name a {
+    color: var(--primary);
+}
+
+.ab-oss .ab-tag {
+    margin: 0 0 0 8px;
+}
+
+/* ---------- Chips ---------- */
+
+.ab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ab-chips li {
+    margin: 0;
+    padding: 4px 11px;
+    font-size: 14px;
+    color: var(--primary);
+    background: var(--code-bg);
+    border-radius: 8px;
+}
+
+.ab-card .ab-chips {
+    margin-top: 16px;
+}
+
+.ab-chips-quiet li {
+    padding: 2px 9px;
+    font-family: var(--ab-mono);
+    font-size: 12px;
+    color: var(--secondary);
+    background: none;
+    border: 1px dashed var(--tertiary);
+    border-radius: 6px;
+}
+
+/* ---------- Skills ---------- */
+
+.ab-skills {
+    display: grid;
+    gap: 0;
+    margin: 0;
+}
+
+.ab-skill {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.ab-skill:first-child {
+    padding-top: 0;
+}
+
+.ab-skill dt {
+    padding-top: 4px;
+    font-family: var(--ab-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.ab-skill dd {
+    margin: 0;
+}
+
+/* ---------- Contact ---------- */
+
+.ab-contact {
+    margin: 0 0 16px;
+    padding: 28px;
+    text-align: center;
+    border: 1px dashed var(--tertiary);
+    border-radius: 14px;
+}
+
+.ab-contact-line {
+    margin: 0;
+    font-family: var(--ab-mono);
+    font-size: 16px;
+    color: var(--secondary);
+}
+
+.ab-contact .ab-actions {
+    justify-content: center;
+    margin-top: 16px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+    .ab-hero-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .ab-photo {
+        width: 104px;
+        height: 104px;
+    }
+
+    .ab-skill {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .ab-skill dt {
+        padding-top: 0;
+    }
+}
+
+/* ---------- Motion ---------- */
+
+.ab-hero,
+.ab-section {
+    animation: ab-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ab-section:nth-of-type(1) { animation-delay: 0.08s; }
+.ab-section:nth-of-type(2) { animation-delay: 0.16s; }
+
+@keyframes ab-rise {
+    from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes ab-pulse {
+    70% { box-shadow: 0 0 0 8px rgba(63, 185, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+}
+
+@keyframes ab-wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-hero,
+    .ab-section,
+    .ab-dot,
+    .ab-wave {
+        animation: none;
+    }
+}

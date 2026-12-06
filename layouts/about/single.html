@@ -1,0 +1,125 @@
+{{- /* About Me page: drawn from the front matter of content/about/index.md
+       (experience, projects, skills, education, contact). The page body is the intro. */ -}}
+{{- define "main" }}
+{{- $resume := "" }}
+{{- range site.Params.profileMode.buttons }}{{ if eq .name "Resume" }}{{ $resume = .url }}{{ end }}{{ end }}
+<div class="ab">
+  <header class="ab-hero">
+    {{- partial "breadcrumbs.html" . }}
+    <div class="ab-hero-grid">
+      {{- with site.Params.profileMode.imageUrl }}
+      <img class="ab-photo" src="{{ . | absURL }}" alt="Abhishek Deshpande" width="140" height="140">
+      {{- end }}
+      <div>
+        <p class="ab-eyebrow"><span class="ab-prompt">~/</span>about</p>
+        <h1 class="ab-title">Hi, I'm Abhishek <span class="ab-wave" aria-hidden="true">👋</span></h1>
+        <p class="ab-now">
+          <span class="ab-dot" aria-hidden="true"></span>
+          {{ .Params.role }} at <strong>{{ .Params.company }}</strong>
+          {{- with .Params.location }} · {{ . }}{{ end }}
+        </p>
+      </div>
+    </div>
+    <div class="ab-lede">{{ .Content }}</div>
+    <div class="ab-actions">
+      {{- with $resume }}
+      <a class="ab-btn ab-btn-primary" href="{{ . }}" target="_blank" rel="noopener">
+        {{ partial "svg.html" (dict "name" "cv") }} Resume
+      </a>
+      {{- end }}
+      {{- range .Params.contact }}
+      <a class="ab-btn" href="{{ .url }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }}>
+        {{ partial "svg.html" (dict "name" .name) }} {{ .label }}
+      </a>
+      {{- end }}
+    </div>
+  </header>
+
+  <section class="ab-section" aria-labelledby="ab-work">
+    <h2 class="ab-h2" id="ab-work"><span class="ab-num">01</span>Work</h2>
+    <ol class="ab-timeline">
+      {{- range .Params.experience }}
+      <li class="ab-job{{ if .current }} is-current{{ end }}">
+        <div class="ab-job-head">
+          <div>
+            <h3 class="ab-job-role">{{ .role }}</h3>
+            <p class="ab-job-org">{{ .company }}{{ with .location }} <span>· {{ . }}</span>{{ end }}</p>
+          </div>
+          <p class="ab-job-dates">{{ if .current }}<span class="ab-tag">Now</span>{{ end }}{{ .dates }}</p>
+        </div>
+        <ul class="ab-points">
+          {{- range .points }}<li>{{ . | markdownify }}</li>{{ end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+
+  <section class="ab-section" aria-labelledby="ab-projects">
+    <h2 class="ab-h2" id="ab-projects"><span class="ab-num">02</span>Projects</h2>
+    <div class="ab-cards">
+      {{- range .Params.projects }}
+      <a class="ab-card" href="{{ .url }}" target="_blank" rel="noopener">
+        <h3 class="ab-card-name">{{ .name }} <span class="ab-arrow" aria-hidden="true">↗</span></h3>
+        <p class="ab-card-text">{{ .text | markdownify }}</p>
+        <ul class="ab-chips ab-chips-quiet" aria-label="Built with">
+          {{- range .tech }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </a>
+      {{- end }}
+    </div>
+
+    {{- range .Params.opensource }}
+    {{- $linkText := .linkText | default "View contributions" }}
+    <div class="ab-oss">
+      <p class="ab-oss-label">Open source</p>
+      <h3 class="ab-card-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+        {{- with .badge }} <span class="ab-tag">{{ . }}</span>{{ end }}</h3>
+      <p class="ab-card-text">{{ .text | markdownify }}
+        {{- with .link }} <a href="{{ . }}" target="_blank" rel="noopener">{{ $linkText }} →</a>{{ end }}
+      </p>
+    </div>
+    {{- end }}
+  </section>
+
+  <section class="ab-section" aria-labelledby="ab-skills">
+    <h2 class="ab-h2" id="ab-skills"><span class="ab-num">03</span>Skills</h2>
+    <dl class="ab-skills">
+      {{- range .Params.skills }}
+      <div class="ab-skill">
+        <dt>{{ .group }}</dt>
+        <dd>
+          <ul class="ab-chips">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        </dd>
+      </div>
+      {{- end }}
+    </dl>
+  </section>
+
+  <section class="ab-section" aria-labelledby="ab-edu">
+    <h2 class="ab-h2" id="ab-edu"><span class="ab-num">04</span>Education</h2>
+    <div class="ab-cards">
+      {{- range .Params.education }}
+      <div class="ab-card ab-card-static">
+        <h3 class="ab-card-name">{{ .degree }}</h3>
+        <p class="ab-job-org">{{ .school }}</p>
+        {{- with .coursework }}
+        <ul class="ab-chips ab-chips-quiet" aria-label="Coursework">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="ab-contact" aria-label="Contact">
+    <p class="ab-contact-line"><span class="ab-prompt">$</span> say hello</p>
+    <div class="ab-actions">
+      {{- range .Params.contact }}
+      <a class="ab-btn" href="{{ .url }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }}>
+        {{ partial "svg.html" (dict "name" .name) }} {{ .label }}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{- end }}
