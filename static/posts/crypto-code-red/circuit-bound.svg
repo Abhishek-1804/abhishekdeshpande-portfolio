@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="Boolean circuit lower bounds, simplified. Since the early 1970s, the best proven lower bounds for explicit problems have been linear in the input size n, with only the constant improving. A lemma inside OpenAI's matrix multiplication paper reportedly proves a superlinear bound for element distinctness, on the order of n times log n to a constant power. Spotted by Or Zamir and Ryan Williams. Not yet peer reviewed.">
+  <title>Linear vs superlinear circuit lower bounds</title>
+  <rect x="0" y="0" width="820" height="320" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="34" font-size="15" fill="#f5f5f5" font-weight="700">🧮 Proven minimum circuit size, for an explicit problem</text>
+    <text x="30" y="54" font-size="11" fill="#9ca0b0">illustrative shapes, not to scale</text>
+
+    <line x1="80" y1="270" x2="560" y2="270" stroke="#9ca0b0" stroke-width="1.5"/>
+    <line x1="80" y1="270" x2="80" y2="80" stroke="#9ca0b0" stroke-width="1.5"/>
+    <text x="560" y="292" text-anchor="end" font-size="11" fill="#9ca0b0">input size n →</text>
+    <text x="70" y="90" text-anchor="end" font-size="11" fill="#9ca0b0">gates</text>
+
+    <path d="M80,270 L560,190" fill="none" stroke="#60a5fa" stroke-width="3"/>
+    <path d="M80,270 Q300,250 560,86" fill="none" stroke="#facc15" stroke-width="3"/>
+
+    <text x="430" y="232" font-size="12" fill="#60a5fa">c · n  (stuck here since ~1970s)</text>
+    <text x="350" y="122" font-size="12" fill="#facc15">n · (log n)^c  ✨ new</text>
+
+    <rect x="600" y="80" width="190" height="190" rx="8" fill="#252836" stroke="#facc15" stroke-width="2"/>
+    <text x="695" y="106" text-anchor="middle" fill="#f5f5f5" font-weight="700">🕵️ the plot twist</text>
+    <text x="616" y="136" font-size="12">hidden lemma in a</text>
+    <text x="616" y="154" font-size="12">paper about matrix</text>
+    <text x="616" y="172" font-size="12">multiplication</text>
+    <text x="616" y="204" font-size="12">nobody flagged it.</text>
+    <text x="616" y="222" font-size="12">two humans found it.</text>
+    <text x="616" y="254" font-size="11" fill="#9ca0b0">not peer reviewed yet</text>
+  </g>
+</svg>

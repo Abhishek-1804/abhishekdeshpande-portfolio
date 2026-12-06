@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="What Anthropic and OpenAI's December 5 joint statement says, simplified. Their unreleased models found weaknesses in some internet cryptography. The labs say the flaws do not affect NIST's post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's lattice papers. Details are not being published. Reactions: the labs moved their own post-quantum migration up to the first half of 2027, the NSA called on December 2 for an immediate move to post-quantum cryptography, Coinbase declared a Code Red, and nine Bitcoin Core developers promised post-quantum proposals by the end of January.">
+  <title>AI found crypto weaknesses: what we know</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca0b0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#1b1d27"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#d8dae3" font-size="13">
+    <text x="30" y="34" font-size="15" fill="#f5f5f5" font-weight="700">🔐 AI models found cracks in internet crypto. Now what?</text>
+    <text x="30" y="54" font-size="11" fill="#9ca0b0">Anthropic + OpenAI joint statement, Dec 5 (details not published)</text>
+
+    <rect x="30" y="76" width="250" height="236" rx="8" fill="#252836" stroke="#60a5fa" stroke-width="2"/>
+    <text x="155" y="102" text-anchor="middle" fill="#f5f5f5" font-weight="700">🤖 the finding</text>
+    <text x="48" y="132" font-size="12">unreleased models from</text>
+    <text x="48" y="150" font-size="12">both labs, found</text>
+    <text x="48" y="168" font-size="12">independently:</text>
+    <text x="48" y="194" font-size="12" fill="#facc15">"weaknesses in some of</text>
+    <text x="48" y="212" font-size="12" fill="#facc15">the cryptography that</text>
+    <text x="48" y="230" font-size="12" fill="#facc15">protects the internet"</text>
+    <text x="48" y="262" font-size="11" fill="#9ca0b0">which crypto? not saying.</text>
+    <text x="48" y="280" font-size="11" fill="#9ca0b0">how? also not saying. 🤐</text>
+
+    <line x1="284" y1="194" x2="316" y2="194" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="320" y="76" width="220" height="236" rx="8" fill="#252836" stroke="#4ade80" stroke-width="2"/>
+    <text x="430" y="102" text-anchor="middle" fill="#f5f5f5" font-weight="700">😌 what they say</text>
+    <text x="338" y="134" font-size="12"><tspan fill="#4ade80">✓</tspan> NIST post-quantum</text>
+    <text x="356" y="152" font-size="12">standards: not hit</text>
+    <text x="338" y="184" font-size="12"><tspan fill="#4ade80">✓</tspan> no immediate threat</text>
+    <text x="356" y="202" font-size="12">to the public</text>
+    <text x="338" y="234" font-size="12"><tspan fill="#4ade80">✓</tspan> reported to the</text>
+    <text x="356" y="252" font-size="12">US government</text>
+    <text x="338" y="284" font-size="11" fill="#9ca0b0">"don't panic" (but...)</text>
+
+    <line x1="544" y1="194" x2="576" y2="194" stroke="#9ca0b0" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="580" y="76" width="210" height="236" rx="8" fill="#252836" stroke="#f87171" stroke-width="2"/>
+    <text x="685" y="102" text-anchor="middle" fill="#f5f5f5" font-weight="700">🚨 what they DO</text>
+    <text x="598" y="134" font-size="12">labs: PQ migration</text>
+    <text x="598" y="152" font-size="12" fill="#f87171">→ H1 2027</text>
+    <text x="598" y="184" font-size="12">NSA (Dec 2): move</text>
+    <text x="598" y="202" font-size="12" fill="#f87171">→ now</text>
+    <text x="598" y="234" font-size="12">Coinbase: "Code Red"</text>
+    <text x="598" y="266" font-size="12">Bitcoin devs: PQ</text>
+    <text x="598" y="284" font-size="12">plans by end of Jan</text>
+  </g>
+</svg>
