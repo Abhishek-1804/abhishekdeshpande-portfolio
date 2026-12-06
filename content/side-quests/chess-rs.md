@@ -2,12 +2,11 @@
 title: "chess-rs"
 date: 2026-12-05
 tagline: "Chess on your own computer, with the features you'd expect from a chess website."
-status: "v0.1.0 · first release coming soon"
+status: "v0.1.0 · first release"
 stack: ["Rust", "egui", "iroh (P2P)"]
 accent: "#d9a441"
 repo: "https://github.com/Abhishek-1804/chess-rs"
-# Set download to the release page once it's published; until then the button says "Coming soon".
-# download: "https://github.com/Abhishek-1804/chess-rs/releases/latest"
+download: "https://github.com/Abhishek-1804/chess-rs/releases/latest"
 platforms: ["Windows", "macOS", "Linux"]
 
 # The board drawn next to the entry: the final position of Morphy's Opera Game (1858).
@@ -50,4 +49,4 @@ build:
 I wanted the best parts of a chess website without the browser, the account or the ads, so I
 built a whole chess app in Rust: its own engine (bitboards, magic move generation, a multi-threaded
 search), a native desktop app, and online play that connects two computers directly. Download it,
-double-click, play (the first release is coming soon).
+double-click, play.
