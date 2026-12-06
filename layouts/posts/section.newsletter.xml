@@ -1,0 +1,39 @@
+{{- /*
+  Feed for Buttondown's RSS-to-email (/posts/newsletter.xml).
+  Each item's description is the post's intro paragraph (the ASCII art is
+  skipped, it does not survive email clients), followed by a link to the post.
+  A post can set `description:` in its front matter to override the intro.
+*/ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Params.author }}'s blog</title>
+    <link>{{ .Permalink }}</link>
+    <description>New posts from {{ site.BaseURL }}</description>
+    <language>{{ site.Language.LanguageCode | default "en-us" }}</language>
+    {{- with .OutputFormats.Get "newsletter" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
+    {{- end }}
+    {{- $pages := where .RegularPages "Draft" false }}
+    {{- with index $pages 0 }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- range first 20 $pages }}
+    {{- $intro := "" }}
+    {{- with .Description }}
+      {{- $intro = printf "<p>%s</p>" (. | htmlEscape) }}
+    {{- else }}
+      {{- $body := .Content | replaceRE `(?s)<pre[^>]*>.*?</pre>` "" }}
+      {{- $intro = index (findRE `(?s)<p>.*?</p>` $body 1) 0 | default "" }}
+    {{- end }}
+    {{- $html := printf `%s<p><a href="%s">Read the full post →</a></p>` $intro .Permalink }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ $html | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

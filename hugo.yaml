@@ -113,6 +113,14 @@ outputs:
     - RSS
     - JSON # necessary for search
 
+# Feed that Buttondown's RSS-to-email reads (/posts/newsletter.xml): each post's
+# intro paragraph without the ASCII art. Enabled in content/posts/_index.md.
+outputFormats:
+  newsletter:
+    mediaType: application/rss+xml
+    baseName: newsletter
+    notAlternative: true
+
 menu:
   main:
     - identifier: home
