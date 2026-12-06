@@ -22,8 +22,8 @@ hugo --gc --minify
 
 ### Content Management
 ```bash
-# Create a new blog post
-hugo new posts/post-name.md
+# Create a new blog post (starts from archetypes/posts.md: ASCII art block, tags, draft: true)
+hugo new content posts/post-name.md
 
 # Add a Side Quests project: a new file in content/side-quests/ (copy chess-rs.md)
 ```
@@ -58,8 +58,8 @@ git submodule update --remote --merge
   - **favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg**: Tab icons (amber "AD" monogram), at the theme's default names so hugo.yaml needs no `assets` settings
 
 - **layouts/**: Custom template overrides for PaperMod theme
-  - **partials/extend_head.html**: PaperMod's `<head>` hook; includes GoatCounter analytics
-  - **partials/analytics.html**: GoatCounter analytics script
+  - **_partials/extend_head.html**: PaperMod's `<head>` hook; includes GoatCounter analytics
+  - **_partials/analytics.html**: GoatCounter analytics script
 
 - **themes/PaperMod/**: Git submodule for the PaperMod theme
 
@@ -80,19 +80,19 @@ Key configuration aspects:
 ### Custom Implementations
 
 **Analytics Integration**: Custom GoatCounter integration is implemented via:
-1. `layouts/partials/extend_head.html` - PaperMod's hook partial, included in `<head>` on every page; includes the analytics partial when the `goatcounter` param is set
-2. `layouts/partials/analytics.html` - Contains the GoatCounter script
+1. `layouts/_partials/extend_head.html` - PaperMod's hook partial, included in `<head>` on every page; includes the analytics partial when the `goatcounter` param is set
+2. `layouts/_partials/analytics.html` - Contains the GoatCounter script
 
 **Newsletter (Buttondown)**: A signup box appears under every blog post (only the `posts` section):
-1. `layouts/partials/extend_post_content.html` - PaperMod's hook after the post body; includes the newsletter partial when the `buttondown` param is set
-2. `layouts/partials/newsletter.html` - The signup form, posting to Buttondown with the `buttondown` username from hugo.yaml
+1. `layouts/_partials/extend_post_content.html` - PaperMod's hook after the post body; includes the newsletter partial when the `buttondown` param is set
+2. `layouts/_partials/newsletter.html` - The signup form, posting to Buttondown with the `buttondown` username from hugo.yaml
 3. `assets/css/extended/newsletter.css` - Its styling (uses the theme's colour variables, so it follows light/dark)
 
 Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-email, set up in Buttondown's settings).
 
 **Side Quests page**: A custom section layout, not the theme's card list:
 1. `layouts/side-quests/list.html` - Each project as a full-width "quest" entry, newest first
-2. `layouts/partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
+2. `layouts/_partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
 
 **About Me page**: A custom layout, not the theme's single page:
@@ -170,4 +170,4 @@ To override PaperMod theme templates:
 
 Avoid modifying files directly in `themes/PaperMod/` as it's a git submodule and changes will be lost on updates.
 
-Prefer PaperMod's hook partials (`layouts/partials/extend_head.html`, `extend_footer.html`) over copying whole templates such as `_default/baseof.html`: a copied template shadows the theme's version, so theme updates never reach it and it can break when the theme renames partials.
+Prefer PaperMod's hook partials (`layouts/_partials/extend_head.html`, `extend_footer.html`) over copying whole templates such as `baseof.html`: a copied template shadows the theme's version, so theme updates never reach it and it can break when the theme renames partials.

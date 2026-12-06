@@ -1,2 +1,8 @@
-.claude/
+# Hugo build output and caches
 public/
+resources/_gen/
+.hugo_build.lock
+
+# Local tooling
+.claude/
+.DS_Store
