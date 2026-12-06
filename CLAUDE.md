@@ -55,6 +55,7 @@ git submodule update --remote --merge
   - **me-animated.png**: Profile image (also the preview image for shared links)
   - **posts/**: Assets for blog posts (images, diagrams, etc.)
   - **icons/**: Site icons
+  - **favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg**: Tab icons (amber "AD" monogram), at the theme's default names so hugo.yaml needs no `assets` settings
 
 - **layouts/**: Custom template overrides for PaperMod theme
   - **partials/extend_head.html**: PaperMod's `<head>` hook; includes GoatCounter analytics

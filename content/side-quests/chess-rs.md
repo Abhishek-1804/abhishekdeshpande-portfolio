@@ -50,4 +50,4 @@ build:
 I wanted the best parts of a chess website without the browser, the account or the ads, so I
 built a whole chess app in Rust: its own engine (bitboards, magic move generation, a multi-threaded
 search), a native desktop app, and online play that connects two computers directly. Download it,
-double-click, play.
+double-click, play (the first release is coming soon).

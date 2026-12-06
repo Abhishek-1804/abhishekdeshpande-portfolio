@@ -1,5 +1,5 @@
 ---
-title: "Posts"
+title: "Blog"
 date: 2024-12-04T15:07:38-07:00
 draft: false
 sortBy: date

@@ -1,5 +1,5 @@
 baseURL: "https://abhishekdp.com"
-title: Portfolio
+title: Abhishek Deshpande
 pagination:
   pagerSize: 5
 theme: PaperMod
@@ -15,9 +15,9 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: Portfolio
-  description: "Portfolio"
-  keywords: [Blog, Portfolio, PaperMod, Resume]
+  title: Abhishek Deshpande
+  description: "Abhishek Deshpande, software engineer: a blog on tools and tech, side projects, and a bit about me."
+  keywords: [Abhishek Deshpande, software engineer, blog, DevOps, Kubernetes, Go, Rust]
   author: Abhishek Deshpande
   # author: ["Me", "You"] # multiple authors
   images: ["me-animated.png"] # preview image for shared links
@@ -44,18 +44,12 @@ params:
   goatcounter: "abhishek"
   buttondown: "abhishekdeshpande" # Buttondown username; shows the signup box under blog posts
 
-  assets:
-    # disableHLJS: true # to disable highlight.js
-    # disableFingerprinting: true
-    favicon: "<link / abs url>"
-    favicon16x16: "<link / abs url>"
-    favicon32x32: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
-
-  label:
-    text: "Home"
-    # icon: icons/home.svg
-    # iconHeight: 35
+  # Tab icons live in static/ under the theme's default names (favicon.ico,
+  # favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg),
+  # so no assets settings are needed for them.
+  # assets:
+  #   disableHLJS: true # to disable highlight.js
+  #   disableFingerprinting: true
 
   # profile-mode
   profileMode:
@@ -90,14 +84,6 @@ params:
       url: "https://x.com/abhishek___1804"
     - name: buymeacoffee
       url: "https://buymeacoffee.com/abhishekdeshpande"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: false # hide everywhere but not in structured data
