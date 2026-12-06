@@ -2,7 +2,7 @@
 title: "chess-rs"
 date: 2026-12-05
 tagline: "Chess on your own computer, with the features you'd expect from a chess website."
-status: "v0.1.0 · first release"
+status: "Out now"
 stack: ["Rust", "egui", "iroh (P2P)"]
 accent: "#d9a441"
 repo: "https://github.com/Abhishek-1804/chess-rs"
