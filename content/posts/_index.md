@@ -5,6 +5,11 @@ draft: false
 sortBy: date
 sortOrder: desc
 outputs: [HTML, RSS, newsletter]
+# Link-preview card (X, LinkedIn, etc.) for this page and every post,
+# instead of the profile photo the rest of the site uses.
+images: ["og/tech-musings.png"]
+cascade:
+  images: ["og/tech-musings.png"]
 ---
 
 ## 🧠 Tech Musings
