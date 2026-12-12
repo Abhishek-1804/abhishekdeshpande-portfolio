@@ -65,9 +65,9 @@ params:
         url: about
       - name: Resume
         url: "https://drive.google.com/file/d/1Z0g-mcGxI1uOAOPPMJjPJ26FwhIdPU84/view?usp=drive_link"
-      - name: Blog
+      - name: Newsletters
         url: posts
-      - name: Newsletter
+      - name: Subscribe
         url: "https://buttondown.com/abhishekdeshpande"
 
   # home-info mode
@@ -132,7 +132,7 @@ menu:
       url: about/
       weight: 2
     - identifier: blog
-      name: Blog
+      name: Newsletters
       url: posts/
       weight: 3
     # "Side Quests" (weight 4) is defined in content/side-quests/_index.md,
