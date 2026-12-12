@@ -86,11 +86,6 @@ params:
     - name: buymeacoffee
       url: "https://buymeacoffee.com/abhishekdeshpande"
 
-  cover:
-    hidden: false # hide everywhere but not in structured data
-    hiddenInList: false # hide on list pages and home
-    hiddenInSingle: false # hide on single page
-
   # editPost:
   #   URL: "https://github.com/Abhishek-1804/abhishekdeshpande_portfolio/tree/main/content"
   #   Text: "Suggest Changes" # edit text
@@ -146,13 +141,14 @@ menu:
       name: Search
       url: search/
       weight: 6
-      # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
+
 markup:
   goldmark:
     renderer:
       unsafe: true
   highlight:
+    # Highlight with CSS classes (PaperMod's Chroma styles), not inline styles. See
+    # https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
     noClasses: false
     # anchorLineNos: true
     # codeFences: true

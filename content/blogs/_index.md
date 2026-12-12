@@ -4,8 +4,6 @@ date: 2026-12-12T13:00:00-08:00
 draft: false
 eyebrow: "blogs"
 description: "Longer write-ups that don't go out of date: guides, deep dives and notes on the tools I use."
-sortBy: date
-sortOrder: desc
 menu:
   main:
     identifier: blogs

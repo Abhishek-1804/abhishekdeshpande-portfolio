@@ -87,13 +87,13 @@ Key configuration aspects:
 Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-email, set up in Buttondown's settings).
 
 **Side Quests page**: A custom section layout, not the theme's card list:
-1. `layouts/side-quests/list.html` - Each project as a full-width "quest" entry, newest first
+1. `layouts/side-quests/section.html` - Each project as a full-width "quest" entry, newest first
 2. `layouts/_partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
 
 **Newsletters and Blogs list pages**: Custom section layouts sharing partials in `layouts/_partials/writing/`:
-1. `layouts/posts/list.html` - Latest issue as a featured card, then earlier issues grouped by month; issues are numbered in date order
-2. `layouts/blogs/list.html` - Posts as cards
+1. `layouts/posts/section.html` - Latest issue as a featured card, then earlier issues grouped by month; issues are numbered in date order
+2. `layouts/blogs/section.html` - Posts as cards
 3. `layouts/_partials/writing/` - `header.html` (title, description, Subscribe/RSS, then the section's `_index.md` body as written), `intro.html` (a post's first paragraph, skipping the ASCII art), `art.html` (a post's ASCII art, shown with each entry), `tags.html`, `pagination.html`
 4. `assets/css/extended/writing.css` - Their styling (theme colour variables, same amber accent as Side Quests)
 

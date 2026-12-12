@@ -4,8 +4,6 @@ date: 2024-12-04T15:07:38-07:00
 draft: false
 eyebrow: "posts · tech musings"
 description: "A short, fun roundup of the day's biggest tech news, also sent as an email newsletter."
-sortBy: date
-sortOrder: desc
 outputs: [HTML, RSS, newsletter]
 # Link-preview card (X, LinkedIn, etc.) for this page and every post,
 # instead of the profile photo the rest of the site uses.

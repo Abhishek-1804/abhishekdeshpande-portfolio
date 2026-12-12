@@ -1,4 +1,4 @@
-/* Side Quests page (layouts/side-quests/list.html, layouts/partials/side-quests/board.html).
+/* Side Quests page (layouts/side-quests/section.html, layouts/partials/side-quests/board.html).
    Uses the theme's colour variables, so it follows light/dark. Each quest can set
    its own --sq-accent from the "accent" front matter field. */
 
