@@ -1,0 +1,31 @@
+{{- /* Blogs: evergreen write-ups as cards, each showing the post's own ASCII art.
+       Styling: assets/css/extended/writing.css. */ -}}
+{{- define "main" }}
+<div class="wl wl-blogs">
+  {{- partial "writing/header.html" . }}
+
+  {{- $paginator := .Paginate .RegularPages.ByDate.Reverse 12 }}
+  <div class="wl-grid">
+    {{- range $paginator.Pages }}
+    <article class="wl-card">
+      {{- with partial "writing/art.html" . }}
+      <div class="wl-card-art" aria-hidden="true">{{ . | safeHTML }}</div>
+      {{- end }}
+      <div class="wl-card-body">
+        <h2 class="wl-card-title">{{ .Title }}</h2>
+        <p class="wl-intro">{{ partial "writing/intro.html" . }}</p>
+        <p class="wl-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+          <span>{{ .ReadingTime }} min read</span>
+        </p>
+      </div>
+      {{- /* Whole card is the link; tags sit above it so they stay clickable. */}}
+      <a class="wl-card-link" href="{{ .RelPermalink }}" aria-label="{{ .Title | plainify }}"></a>
+      {{- partial "writing/tags.html" . }}
+    </article>
+    {{- end }}
+  </div>
+
+  {{- partial "writing/pagination.html" $paginator }}
+</div>
+{{- end }}

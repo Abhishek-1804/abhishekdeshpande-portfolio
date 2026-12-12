@@ -41,6 +41,8 @@ params:
   showtoc: true
   tocopen: false
 
+  mainSections: ["posts", "blogs"] # sections listed in Archives and the home feed
+
   buttondown: "abhishekdeshpande" # Buttondown username; shows the signup box under blog posts
 
   # Tab icons live in static/ under the theme's default names (favicon.ico,

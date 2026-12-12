@@ -1,6 +1,7 @@
 ---
 title: "Exploring Docker: Essential Commands, Best Practices, and Cool Images"
 date: 2024-12-22T10:50:03-07:00
+aliases: ["/posts/docker-essentials/"]
 draft: false
 tags:
   [

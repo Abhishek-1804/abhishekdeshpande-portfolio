@@ -1,0 +1,9 @@
+{{- /* Returns a page's intro as plain text for list pages: its `description`, else the
+       first paragraph of the body with code blocks (the ASCII art) skipped. Same rule as
+       the newsletter feed (layouts/posts/section.newsletter.xml). */ -}}
+{{- $intro := .Description }}
+{{- if not $intro }}
+  {{- $body := .Content | replaceRE `(?s)<pre[^>]*>.*?</pre>` "" }}
+  {{- $intro = index (findRE `(?s)<p>.*?</p>` $body 1) 0 | default .Summary }}
+{{- end }}
+{{- return ($intro | plainify | htmlUnescape | strings.TrimSpace) }}

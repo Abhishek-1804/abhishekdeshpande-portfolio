@@ -1,6 +1,7 @@
 ---
 title: "Solid Understanding of SOLID Principles"
 date: 2024-12-30T19:26:41-07:00
+aliases: ["/posts/solid-principles/"]
 draft: false
 tags:
   [

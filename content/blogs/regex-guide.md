@@ -1,6 +1,7 @@
 ---
 title: "Become a Regex expert in 4 minutes"
 date: 2025-11-08T15:23:14+05:30
+aliases: ["/posts/regex-guide/"]
 draft: false
 tags: ["regex", "developer tools", "open-source tools"]
 ---

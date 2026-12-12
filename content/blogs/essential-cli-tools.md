@@ -1,6 +1,7 @@
 ---
 title: "8 Essential CLI Tools Every Developer Should Master"
 date: 2025-12-02T10:00:00-07:00
+aliases: ["/posts/essential-cli-tools/"]
 draft: false
 tags:
   [

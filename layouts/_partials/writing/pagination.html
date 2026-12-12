@@ -1,0 +1,7 @@
+{{- if gt .TotalPages 1 }}
+<nav class="wl-pagination" aria-label="Pages">
+  {{- if .HasPrev }}<a href="{{ .Prev.URL }}">← Newer</a>{{ else }}<span></span>{{ end }}
+  <span class="wl-page-num">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+  {{- if .HasNext }}<a href="{{ .Next.URL }}">Older →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}

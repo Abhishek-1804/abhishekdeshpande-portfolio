@@ -45,7 +45,8 @@ git submodule update --remote --merge
 ### Directory Structure
 
 - **content/**: All markdown content organized by section
-  - **posts/**: Blog posts with frontmatter metadata
+  - **posts/**: Newsletters (Tech Musings), the daily tech-news posts that Buttondown emails out
+  - **blogs/**: Blogs, the longer evergreen write-ups (guides, deep dives), kept apart from the daily news in posts/. Its menu entry (weight 4) is in `content/blogs/_index.md`. New entries start from archetypes/blogs.md (`hugo new content blogs/post-name.md`). Guides moved here from posts/ carry `aliases:` so their old /posts/ URLs redirect
   - **about/**: About Me page at /about/. Work, projects, open source, skills, education and contact links live in its front matter; the body is the intro
   - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
@@ -90,11 +91,19 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 2. `layouts/_partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
 
+**Newsletters and Blogs list pages**: Custom section layouts sharing partials in `layouts/_partials/writing/`:
+1. `layouts/posts/list.html` - Latest issue as a featured card, then earlier issues grouped by month; issues are numbered in date order
+2. `layouts/blogs/list.html` - Posts as cards
+3. `layouts/_partials/writing/` - `header.html` (title, description, Subscribe/RSS, then the section's `_index.md` body as written), `intro.html` (a post's first paragraph, skipping the ASCII art), `art.html` (a post's ASCII art, shown with each entry), `tags.html`, `pagination.html`
+4. `assets/css/extended/writing.css` - Their styling (theme colour variables, same amber accent as Side Quests)
+
+`mainSections` in hugo.yaml is `["posts", "blogs"]`, so Archives lists both.
+
 **About Me page**: A custom layout, not the theme's single page:
 1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button taken from the profile-mode buttons in hugo.yaml), work timeline, project cards, skills, education, contact
 2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Newsletters, Side Quests (defined in `content/side-quests/_index.md`), Archives and Search.
+**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Newsletters, Blogs (defined in `content/blogs/_index.md`), Side Quests (defined in `content/side-quests/_index.md`), Archives and Search.
 
 ## Deployment
 

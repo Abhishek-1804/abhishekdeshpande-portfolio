@@ -1,0 +1,2 @@
+{{- /* Returns the first code block of a page's body (its ASCII art), or "". */ -}}
+{{- return (index (findRE `(?s)<pre[^>]*>.*?</pre>` .Content 1) 0 | default "") }}

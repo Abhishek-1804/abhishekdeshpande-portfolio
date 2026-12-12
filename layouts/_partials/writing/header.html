@@ -1,0 +1,25 @@
+{{- /* Header shared by the Newsletters (posts) and Blogs list pages: eyebrow, title,
+       description and action links, then the section's _index.md body as written
+       (ASCII art included). */ -}}
+<header class="wl-header">
+  {{- partial "breadcrumbs.html" . }}
+  <p class="wl-eyebrow"><span class="wl-prompt">~/</span>{{ .Params.eyebrow | default .Section }}</p>
+  <h1 class="wl-title">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="wl-lede">{{ . | markdownify }}</p>
+  {{- end }}
+  <p class="wl-actions">
+    {{- if and (eq .Section "posts") site.Params.buttondown }}
+    <a class="wl-btn wl-btn-primary" href="https://buttondown.com/{{ site.Params.buttondown }}">Subscribe by email</a>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <a class="wl-btn" href="{{ .RelPermalink }}">RSS feed</a>
+    {{- end }}
+    <span class="wl-count">{{ len .RegularPages }} {{ cond (eq .Section "posts") "issues" "posts" }}</span>
+  </p>
+</header>
+{{- with .Content }}
+<div class="wl-intro-block post-content md-content">
+  {{- partial "anchored_headings.html" . }}
+</div>
+{{- end }}

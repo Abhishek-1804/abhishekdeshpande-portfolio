@@ -1,0 +1,67 @@
+{{- /* Newsletters (posts): the latest issue as a featured card with its ASCII art, then earlier issues
+       grouped by month. Issues are numbered in date order (#1 is the oldest).
+       Styling: assets/css/extended/writing.css. */ -}}
+{{- define "main" }}
+<div class="wl wl-news">
+  {{- partial "writing/header.html" . }}
+
+  {{- $nums := dict }}
+  {{- range $i, $p := .RegularPages.ByDate }}
+  {{- $nums = merge $nums (dict $p.RelPermalink (add $i 1)) }}
+  {{- end }}
+
+  {{- $paginator := .Paginate .RegularPages.ByDate.Reverse 20 }}
+  {{- $pages := $paginator.Pages }}
+
+  {{- if eq $paginator.PageNumber 1 }}
+  {{- with index $pages 0 }}
+  <article class="wl-feature">
+    {{- with partial "writing/art.html" . }}
+    <div class="wl-art" aria-hidden="true">{{ . | safeHTML }}</div>
+    {{- end }}
+    <div class="wl-feature-body">
+    <p class="wl-meta">
+      <span class="wl-badge">Latest · #{{ index $nums .RelPermalink }}</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span>{{ .ReadingTime }} min read</span>
+    </p>
+    <h2 class="wl-feature-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="wl-intro">{{ partial "writing/intro.html" . }}</p>
+    <div class="wl-feature-foot">
+      {{- partial "writing/tags.html" . }}
+      <a class="wl-read" href="{{ .RelPermalink }}">Read the issue <span aria-hidden="true">→</span></a>
+    </div>
+    </div>
+  </article>
+  {{- end }}
+  {{- $pages = after 1 $pages }}
+  {{- end }}
+
+  {{- range $pages.GroupByDate "January 2006" }}
+  <section class="wl-month">
+    <h2 class="wl-month-title">{{ .Key }}</h2>
+    <ol class="wl-issues">
+      {{- range .Pages }}
+      {{- $link := .RelPermalink }}
+      <li class="wl-issue">
+        <time class="wl-date" datetime="{{ .Date.Format "2006-01-02" }}">
+          <span class="wl-day">{{ .Date.Format "02" }}</span>
+          <span class="wl-dow">{{ .Date.Format "Mon" }}</span>
+        </time>
+        <div class="wl-issue-body">
+          <h3 class="wl-issue-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="wl-intro">{{ partial "writing/intro.html" . }}</p>
+          <p class="wl-meta"><span>#{{ index $nums .RelPermalink }}</span><span>{{ .ReadingTime }} min read</span></p>
+        </div>
+        {{- with partial "writing/art.html" . }}
+        <a class="wl-art wl-art-sm" href="{{ $link }}" tabindex="-1" aria-hidden="true">{{ . | safeHTML }}</a>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- partial "writing/pagination.html" $paginator }}
+</div>
+{{- end }}

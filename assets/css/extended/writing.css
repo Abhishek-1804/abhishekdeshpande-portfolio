@@ -1,0 +1,397 @@
+/* Newsletters (layouts/posts/list.html) and Blogs (layouts/blogs/list.html) list pages.
+   Uses the theme's colour variables, so it follows light/dark; same amber accent
+   and monospace details as Side Quests and About. */
+
+.wl {
+    --wl-accent: #d9a441;
+    --wl-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    /* Break out of the 720px reading column to up to 960px. */
+    margin-inline: calc(50% - min(480px, 50vw - var(--gap)));
+}
+
+.wl a { box-shadow: none; }
+
+/* ---------- Header ---------- */
+
+.wl-header { margin: 8px 0 28px; }
+
+.wl-eyebrow {
+    margin: 18px 0 6px;
+    font-family: var(--wl-mono);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+}
+
+.wl-prompt { color: var(--wl-accent); }
+
+.wl-title {
+    margin: 0;
+    font-size: clamp(40px, 7vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+}
+
+.wl-lede {
+    max-width: 600px;
+    margin: 14px 0 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--secondary);
+}
+
+.wl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 0;
+}
+
+.wl-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.wl-btn:hover { border-color: var(--wl-accent); }
+
+.wl-btn-primary {
+    background: var(--wl-accent);
+    border-color: var(--wl-accent);
+    color: #1d1e20;
+}
+
+.wl-btn-primary:hover { background: color-mix(in srgb, var(--wl-accent) 85%, #fff); }
+
+.wl-count {
+    margin-left: 4px;
+    font-family: var(--wl-mono);
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+/* The section intro from _index.md, as written. */
+.wl-intro-block {
+    margin-bottom: 48px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.wl-intro-block > h2:first-child { margin-top: 0; }
+
+/* ---------- Shared bits ---------- */
+
+.wl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    font-family: var(--wl-mono);
+    font-size: 12.5px;
+    color: var(--secondary);
+}
+
+.wl-intro {
+    margin: 8px 0 12px;
+    color: var(--content);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.wl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wl-tags a {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--tertiary);
+    font-size: 12.5px;
+    color: var(--secondary);
+}
+
+.wl-tags a:hover { color: var(--primary); }
+
+/* The post's own ASCII art, as a small terminal window. */
+.wl-art {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+}
+
+/* Size the pre as well as the code: an inline code's line-height can't go below its block's. */
+.wl-art pre {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+    padding: 14px 16px;
+    background: transparent;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.wl-art code {
+    padding: 0;
+    background: transparent;
+    font-family: var(--wl-mono);
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--content);
+    white-space: pre;
+}
+
+/* ---------- Newsletters: latest issue ---------- */
+
+.wl-feature {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 56px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--wl-accent);
+    border-radius: 14px;
+    background: var(--entry);
+    animation: wl-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (min-width: 820px) {
+    .wl-feature { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+.wl-feature .wl-art { justify-self: start; max-width: 100%; }
+
+.wl-badge {
+    color: var(--wl-accent);
+    font-weight: 600;
+}
+
+.wl-feature-title {
+    margin: 10px 0 0;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.wl-feature-title a:hover, .wl-issue-title a:hover { color: var(--wl-accent); }
+
+.wl-feature-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.wl-read {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--wl-accent);
+}
+
+.wl-read span { display: inline-block; transition: transform 0.2s; }
+.wl-read:hover span { transform: translateX(4px); }
+
+/* ---------- Newsletters: archive by month ---------- */
+
+.wl-month { margin-bottom: 40px; }
+
+.wl-month-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 0 4px;
+    padding: 10px 0;
+    background: var(--code-bg); /* the theme's list-page background */
+    font-family: var(--wl-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.dark .wl-month-title { background: var(--theme); }
+
+.wl-issues { margin: 0; padding: 0; list-style: none; }
+
+.wl-issue {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.wl-issue:last-child { border-bottom: 0; }
+
+@media (min-width: 820px) {
+    .wl-issue { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 24px; }
+}
+
+.wl-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2px;
+    font-family: var(--wl-mono);
+    line-height: 1.1;
+}
+
+.wl-day {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.wl-dow {
+    margin-top: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wl-accent);
+}
+
+.wl-issue-title {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.wl-issue .wl-intro { -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* Small art beside each issue on wide screens; hidden on phones to keep rows short. */
+.wl-art-sm { display: none; align-self: start; transition: border-color 0.2s; }
+.wl-art-sm:hover { border-color: var(--wl-accent); }
+
+@media (min-width: 820px) {
+    .wl-art-sm { display: block; }
+    .wl-art-sm pre { padding: 10px 12px; font-size: 8.5px; }
+    .wl-art-sm code { font-size: 8.5px; }
+}
+
+/* ---------- Blogs: cards ---------- */
+
+.wl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 22px;
+}
+
+.wl-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--entry);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    animation: wl-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.wl-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--wl-accent);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.45);
+}
+
+.wl-card-art {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--code-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.wl-card-art pre {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 0;
+    padding: 18px;
+    background: transparent;
+    overflow: hidden;
+}
+
+.wl-card-art code {
+    padding: 0;
+    background: transparent;
+    font-family: var(--wl-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--content);
+    white-space: pre;
+}
+
+.wl-card-body { padding: 18px 20px 0; flex: 1; }
+
+.wl-card-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.wl-card:hover .wl-card-title { color: var(--wl-accent); }
+
+.wl-card-link { position: absolute; inset: 0; z-index: 1; }
+
+.wl-card > .wl-tags {
+    position: relative;
+    z-index: 2;
+    padding: 14px 20px 18px;
+}
+
+/* ---------- Pagination ---------- */
+
+.wl-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 0;
+    font-size: 15px;
+}
+
+.wl-pagination a {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--primary);
+}
+
+.wl-pagination a:hover { border-color: var(--wl-accent); }
+
+.wl-page-num {
+    font-family: var(--wl-mono);
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+@keyframes wl-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wl-feature, .wl-card { animation: none; }
+    .wl-card, .wl-card:hover, .wl-read span { transition: none; transform: none; }
+}
