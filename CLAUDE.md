@@ -52,14 +52,13 @@ git submodule update --remote --merge
   - **search.md**: Search functionality page
 
 - **static/**: Static assets served directly
-  - **me-animated.png**: Profile image (also the preview image for shared links)
+  - **me-animated.png**: Profile image (also the link-preview image for the home and About pages)
+  - **og/tech-musings.png**: Link-preview card for posts and the Newsletters page (set in content/posts/_index.md)
   - **posts/**: Assets for blog posts (images, diagrams, etc.)
   - **icons/**: Site icons
   - **favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg**: Tab icons (amber "AD" monogram), at the theme's default names so hugo.yaml needs no `assets` settings
 
 - **layouts/**: Custom template overrides for PaperMod theme
-  - **_partials/extend_head.html**: PaperMod's `<head>` hook; includes GoatCounter analytics
-  - **_partials/analytics.html**: GoatCounter analytics script
 
 - **themes/PaperMod/**: Git submodule for the PaperMod theme
 
@@ -72,16 +71,12 @@ git submodule update --remote --merge
 Key configuration aspects:
 - **Base URL**: abhishekdp.com
 - **Theme**: PaperMod (submodule)
-- **Profile Mode**: Enabled with custom buttons (About Me, Resume, Blog, Newsletter)
+- **Profile Mode**: Enabled with custom buttons (About Me, Resume, Newsletters, Subscribe)
 - **Features**: Search (uses Fuse.js), RSS, reading time, share buttons, code copy, TOC
-- **Analytics**: GoatCounter integration (abhishek.goatcounter.com)
+- **Analytics**: Cloudflare Web Analytics, added automatically by Cloudflare (the domain is proxied through it); there is no analytics code in the site
 - **Output Formats**: HTML, RSS, and JSON (for search functionality)
 
 ### Custom Implementations
-
-**Analytics Integration**: Custom GoatCounter integration is implemented via:
-1. `layouts/_partials/extend_head.html` - PaperMod's hook partial, included in `<head>` on every page; includes the analytics partial when the `goatcounter` param is set
-2. `layouts/_partials/analytics.html` - Contains the GoatCounter script
 
 **Newsletter (Buttondown)**: A signup box appears under every blog post (only the `posts` section):
 1. `layouts/_partials/extend_post_content.html` - PaperMod's hook after the post body; includes the newsletter partial when the `buttondown` param is set
@@ -99,7 +94,7 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button taken from the profile-mode buttons in hugo.yaml), work timeline, project cards, skills, education, contact
 2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Blog, Side Quests (defined in `content/side-quests/_index.md`), Archives, Search, and external Stats link.
+**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Newsletters, Side Quests (defined in `content/side-quests/_index.md`), Archives and Search.
 
 ## Deployment
 

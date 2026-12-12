@@ -41,7 +41,6 @@ params:
   showtoc: true
   tocopen: false
 
-  goatcounter: "abhishek"
   buttondown: "abhishekdeshpande" # Buttondown username; shows the signup box under blog posts
 
   # Tab icons live in static/ under the theme's default names (favicon.ico,
@@ -145,10 +144,6 @@ menu:
       name: Search
       url: search/
       weight: 6
-    - identifier: goatcounter
-      name: Stats
-      url: "https://abhishek.goatcounter.com/"
-      weight: 7
       # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
 markup:
