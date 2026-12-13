@@ -28,7 +28,7 @@
       </a>
       {{- end }}
       {{- range .Params.contact }}
-      <a class="ab-btn" href="{{ .url }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }}>
+      <a class="ab-btn" href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}>
         {{ partial "svg.html" (dict "name" .name) }} {{ .label }}
       </a>
       {{- end }}
@@ -115,7 +115,7 @@
     <p class="ab-contact-line"><span class="ab-prompt">$</span> say hello</p>
     <div class="ab-actions">
       {{- range .Params.contact }}
-      <a class="ab-btn" href="{{ .url }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener"{{ end }}>
+      <a class="ab-btn" href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}>
         {{ partial "svg.html" (dict "name" .name) }} {{ .label }}
       </a>
       {{- end }}
