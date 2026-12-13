@@ -1,17 +1,11 @@
 {
-  // Cloudflare Workers config: serves the Hugo build output (./public) as static assets,
-  // plus a small Worker (worker/index.js) for the contact form at /api/contact.
+  // Cloudflare Workers config: serves the Hugo build output (./public) as static assets.
   // "name" must match the Worker project name in the Cloudflare dashboard.
   "name": "abhishekdeshpande-portfolio",
-  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    // Only /api/* runs the Worker. Everything else is served as a static file, which is
-    // free and unmetered and gets the headers from static/_headers.
-    "run_worker_first": ["/api/*"]
+    "not_found_handling": "404-page"
   },
   // Cloudflare creates and manages the DNS records for these hostnames.
   "routes": [
@@ -21,25 +15,6 @@
   // Keep the *.workers.dev test URL and per-branch preview URLs.
   "workers_dev": true,
   "preview_urls": true,
-  // Contact form: messages go to CONTACT_TO (a verified Email Routing destination, so
-  // sending is free) from CONTACT_FROM on the abhishekdp.com routing domain.
-  // TURNSTILE_SECRET is a Worker secret, set in the dashboard, not here.
-  "vars": {
-    "CONTACT_TO": "abhidp55@gmail.com",
-    "CONTACT_FROM": "contact@abhishekdp.com"
-  },
-  "send_email": [
-    { "name": "EMAIL", "allowed_destination_addresses": ["abhidp55@gmail.com"] }
-  ],
-  // Branch preview builds (`wrangler preview`) don't inherit vars or bindings, so they
-  // are repeated here. Previews have no TURNSTILE_SECRET, so a preview's form can't send.
-  "previews": {
-    "vars": {
-      "CONTACT_TO": "abhidp55@gmail.com",
-      "CONTACT_FROM": "contact@abhishekdp.com"
-    },
-    "send_email": [
-      { "name": "EMAIL", "allowed_destination_addresses": ["abhidp55@gmail.com"] }
-    ]
-  }
+  // Required by `wrangler preview` (branch preview builds). Empty: previews use the top-level settings.
+  "previews": {}
 }

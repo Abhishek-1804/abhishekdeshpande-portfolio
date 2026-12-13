@@ -109,20 +109,13 @@ Other pages keep their images (profile photo, or the section's `images`).
 1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button from `params.resume` in hugo.yaml), work timeline, project cards, skills, education, contact
 2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
-**Contact form** (/contact/, linked as "Message me" on the About page, not in the menu):
-1. `content/contact/index.md` + `layouts/contact/single.html` - The form (name, email, message, a hidden honeypot field, the Turnstile widget) and a small script that posts it with fetch; without JavaScript the form still posts and the Worker redirects back with `?sent=1` or `?error=`
-2. `worker/index.js` - The only server code on the site. Handles `POST /api/contact`: checks fields, verifies the Turnstile token (secret `TURNSTILE_SECRET`, a Worker secret in the dashboard), then emails the message through the Email Service binding `EMAIL` to `CONTACT_TO`, from `CONTACT_FROM`, with Reply-To set to the visitor
-3. `assets/css/extended/contact.css` - Its styling
-4. Cloudflare setup outside the repo: the Turnstile widget "abhishekdp.com contact form" (site key in hugo.yaml `turnstileSiteKey`; domains abhishekdp.com and abhidp55.workers.dev), Email Routing on abhishekdp.com (MX/TXT records), and abhidp55@gmail.com as a verified destination address, which keeps sending free on the Workers Free plan
-5. Preview builds have no `TURNSTILE_SECRET`, so a preview's form shows "spam check failed" instead of sending
-
 **Menu Structure**: Main navigation defined in hugo.yaml in this order: Home (1), About Me (2), Blogs (3, defined in `content/blogs/_index.md`), Side Quests (4, defined in `content/side-quests/_index.md`), Newsletter (5), Archives (6) and Search (7). Newsletter is only a label: the section stays at /posts/, which Buttondown's feed depends on.
 
 ## Deployment
 
 The site is hosted on Cloudflare Workers as static assets, deployed by Workers Builds (Cloudflare's Git integration):
-- **Config**: `wrangler.jsonc` - Worker name (must match the dashboard project), the contact-form Worker (`main`), assets directory `./public` with `run_worker_first: ["/api/*"]` (everything else is served as free static files and skips the Worker), the 404 page, the contact form's vars and `send_email` binding (repeated in `previews`), and the custom domains `abhishekdp.com` and `www.abhishekdp.com`
-- **Previews**: `wrangler.jsonc` needs its `previews` block, or branch preview builds fail; previews don't inherit top-level vars or bindings, so those are repeated there. A branch `foo` previews at `https://foo-abhishekdeshpande-portfolio.abhidp55.workers.dev`
+- **Config**: `wrangler.jsonc` - Worker name (must match the dashboard project), assets directory `./public`, the 404 page, and the custom domains `abhishekdp.com` and `www.abhishekdp.com`
+- **Previews**: `wrangler.jsonc` needs its (empty) `previews` block, or branch preview builds fail. A branch `foo` previews at `https://foo-abhishekdeshpande-portfolio.abhidp55.workers.dev`
 - **Security headers**: `static/_headers` (copied to `public/_headers`, applied by Cloudflare). If the site starts loading anything from a new outside host (a script, embed, image or form target), add it to the Content-Security-Policy there or the browser will block it
 - **www redirect**: a Cloudflare Redirect Rule on the zone (dashboard → abhishekdp.com → Rules) sends `www.abhishekdp.com` to `https://abhishekdp.com` with a 301; it is not in the repo
 - **Build settings**: in the Cloudflare dashboard, not the repo (Worker `abhishekdeshpande-portfolio` → Settings → Build)
