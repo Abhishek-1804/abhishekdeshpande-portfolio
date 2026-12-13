@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers config: serves the Hugo build output (./public) as static assets.
+  // "name" must match the Worker project name in the Cloudflare dashboard.
+  "name": "abhishekdeshpande-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
