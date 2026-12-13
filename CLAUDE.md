@@ -109,6 +109,9 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 
 The site is hosted on Cloudflare Workers as static assets, deployed by Workers Builds (Cloudflare's Git integration):
 - **Config**: `wrangler.jsonc` - Worker name (must match the dashboard project), assets directory `./public`, the 404 page, and the custom domains `abhishekdp.com` and `www.abhishekdp.com`
+- **Previews**: `wrangler.jsonc` needs its (empty) `previews` block, or branch preview builds fail. A branch `foo` previews at `https://foo-abhishekdeshpande-portfolio.abhidp55.workers.dev`
+- **Security headers**: `static/_headers` (copied to `public/_headers`, applied by Cloudflare). If the site starts loading anything from a new outside host (a script, embed, image or form target), add it to the Content-Security-Policy there or the browser will block it
+- **www redirect**: a Cloudflare Redirect Rule on the zone (dashboard → abhishekdp.com → Rules) sends `www.abhishekdp.com` to `https://abhishekdp.com` with a 301; it is not in the repo
 - **Build settings**: in the Cloudflare dashboard, not the repo (Worker `abhishekdeshpande-portfolio` → Settings → Build)
   - Build command: `git submodule update --init --recursive && hugo --gc --minify`
   - Deploy command: `npx wrangler deploy`

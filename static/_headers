@@ -4,7 +4,7 @@
 # - buttondown.com: the newsletter signup form posts there
 # - https://abhishekdp.com: Hugo writes absolute URLs, so preview builds load images from the live site
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://abhishekdp.com data:; font-src 'self' data:; connect-src 'self' https://abhishekdp.com https://cloudflareinsights.com; form-action 'self' https://buttondown.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://abhishekdp.com data:; font-src 'self' data:; connect-src 'self' https://abhishekdp.com https://cloudflareinsights.com; form-action 'self' https://buttondown.com https://*.buttondown.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
