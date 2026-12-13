@@ -72,7 +72,7 @@ git submodule update --remote --merge
 Key configuration aspects:
 - **Base URL**: abhishekdp.com
 - **Theme**: PaperMod (submodule)
-- **Profile Mode**: Enabled with custom buttons (About Me, Resume, Newsletters, Subscribe)
+- **Profile Mode**: Enabled with no buttons (visitors use the top menu); `params.resume` holds the resume link
 - **Features**: Search (uses Fuse.js), RSS, reading time, share buttons, code copy, TOC
 - **Analytics**: Cloudflare Web Analytics, added automatically by Cloudflare (the domain is proxied through it); there is no analytics code in the site
 - **Output Formats**: HTML, RSS, and JSON (for search functionality)
@@ -100,7 +100,7 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 `mainSections` in hugo.yaml is `["posts", "blogs"]`, so Archives lists both.
 
 **About Me page**: A custom layout, not the theme's single page:
-1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button taken from the profile-mode buttons in hugo.yaml), work timeline, project cards, skills, education, contact
+1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button from `params.resume` in hugo.yaml), work timeline, project cards, skills, education, contact
 2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
 **Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Newsletters, Blogs (defined in `content/blogs/_index.md`), Side Quests (defined in `content/side-quests/_index.md`), Archives and Search.

@@ -2,7 +2,7 @@
        (experience, projects, skills, education, contact). The page body is the intro. */ -}}
 {{- define "main" }}
 {{- $resume := "" }}
-{{- range site.Params.profileMode.buttons }}{{ if eq .name "Resume" }}{{ $resume = .url }}{{ end }}{{ end }}
+{{- with site.Params.resume }}{{ $resume = . }}{{ end }}
 <div class="ab">
   <header class="ab-hero">
     {{- partial "breadcrumbs.html" . }}

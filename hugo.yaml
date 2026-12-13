@@ -43,6 +43,7 @@ params:
 
   mainSections: ["posts", "blogs"] # sections listed in Archives and the home feed
 
+  resume: "https://drive.google.com/file/d/1Z0g-mcGxI1uOAOPPMJjPJ26FwhIdPU84/view?usp=drive_link" # Resume button on the About page
   buttondown: "abhishekdeshpande" # Buttondown username; shows the signup box under blog posts
 
   # Tab icons live in static/ under the theme's default names (favicon.ico,
@@ -61,15 +62,6 @@ params:
     imageWidth: 150
     imageHeight: 150
     imageTitle: Me
-    buttons:
-      - name: About Me
-        url: about
-      - name: Resume
-        url: "https://drive.google.com/file/d/1Z0g-mcGxI1uOAOPPMJjPJ26FwhIdPU84/view?usp=drive_link"
-      - name: Newsletters
-        url: posts
-      - name: Subscribe
-        url: "https://buttondown.com/abhishekdeshpande"
 
   # home-info mode
   homeInfoParams:
