@@ -7,7 +7,7 @@ description: "Longer write-ups that don't go out of date: guides, deep dives and
 menu:
   main:
     identifier: blogs
-    weight: 4
+    weight: 3
 ---
 
 ```
@@ -22,4 +22,4 @@ menu:
 └──────────────────────────────────────┘
 ```
 
-The daily news lives in [Newsletters](/posts/). This is where the longer pieces go: how-to guides, deep dives into tools, and notes from things I've built. Written to still be useful a year from now.
+The daily news lives in the [Newsletter](/posts/). This is where the longer pieces go: how-to guides, deep dives into tools, and notes from things I've built. Written to still be useful a year from now.

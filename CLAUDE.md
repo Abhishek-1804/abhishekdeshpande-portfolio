@@ -45,8 +45,8 @@ git submodule update --remote --merge
 ### Directory Structure
 
 - **content/**: All markdown content organized by section
-  - **posts/**: Newsletters (Tech Musings), the daily tech-news posts that Buttondown emails out
-  - **blogs/**: Blogs, the longer evergreen write-ups (guides, deep dives), kept apart from the daily news in posts/. Its menu entry (weight 4) is in `content/blogs/_index.md`. New entries start from archetypes/blogs.md (`hugo new content blogs/post-name.md`). Guides moved here from posts/ carry `aliases:` so their old /posts/ URLs redirect
+  - **posts/**: Newsletter (Tech Musings, menu label "Newsletter", URL /posts/), the daily tech-news posts that Buttondown emails out
+  - **blogs/**: Blogs, the longer evergreen write-ups (guides, deep dives), kept apart from the daily news in posts/. Its menu entry (weight 3) is in `content/blogs/_index.md`. New entries start from archetypes/blogs.md (`hugo new content blogs/post-name.md`). Guides moved here from posts/ carry `aliases:` so their old /posts/ URLs redirect
   - **about/**: About Me page at /about/. Work, projects, open source, skills, education and contact links live in its front matter; the body is the intro
   - **side-quests/**: Side Quests, things built for fun. One file per project; its details (tagline, status, stats, features, links, optional chessboard) live in front matter and render on the section page only (`build.render: never`)
   - **archives.md**: Archive listing page
@@ -54,7 +54,7 @@ git submodule update --remote --merge
 
 - **static/**: Static assets served directly
   - **me-animated.png**: Profile image (also the link-preview image for the home and About pages)
-  - **og/tech-musings.png**: Link-preview card for posts and the Newsletters page (set in content/posts/_index.md)
+  - **og/tech-musings.png**: Link-preview card for posts and the Newsletter page (set in content/posts/_index.md)
   - **posts/**: Assets for blog posts (images, diagrams, etc.)
   - **icons/**: Site icons
   - **favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg**: Tab icons (amber "AD" monogram), at the theme's default names so hugo.yaml needs no `assets` settings
@@ -91,7 +91,7 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 2. `layouts/_partials/side-quests/board.html` - Draws a chessboard from a FEN (`board:` in front matter), animating the last move
 3. `assets/css/extended/side-quests.css` - Its styling; a project's `accent` front matter sets its highlight colour
 
-**Newsletters and Blogs list pages**: Custom section layouts sharing partials in `layouts/_partials/writing/`:
+**Newsletter and Blogs list pages**: Custom section layouts sharing partials in `layouts/_partials/writing/`:
 1. `layouts/posts/section.html` - Latest issue as a featured card, then earlier issues grouped by month; issues are numbered in date order
 2. `layouts/blogs/section.html` - Posts as cards
 3. `layouts/_partials/writing/` - `header.html` (title, description, Subscribe/RSS, then the section's `_index.md` body as written), `intro.html` (a post's first paragraph, skipping the ASCII art), `art.html` (a post's ASCII art, shown with each entry), `tags.html`, `pagination.html`
@@ -103,7 +103,7 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button from `params.resume` in hugo.yaml), work timeline, project cards, skills, education, contact
 2. `assets/css/extended/about.css` - Its styling (theme colour variables, same amber accent as Side Quests)
 
-**Menu Structure**: Main navigation defined in hugo.yaml includes Home, About Me, Newsletters, Blogs (defined in `content/blogs/_index.md`), Side Quests (defined in `content/side-quests/_index.md`), Archives and Search.
+**Menu Structure**: Main navigation defined in hugo.yaml in this order: Home (1), About Me (2), Blogs (3, defined in `content/blogs/_index.md`), Side Quests (4, defined in `content/side-quests/_index.md`), Newsletter (5), Archives (6) and Search (7). Newsletter is only a label: the section stays at /posts/, which Buttondown's feed depends on.
 
 ## Deployment
 

@@ -119,20 +119,20 @@ menu:
       name: About Me
       url: about/
       weight: 2
+    # "Blogs" (weight 3) and "Side Quests" (weight 4) are defined in their
+    # content/*/_index.md, so they only show while those pages are published.
     - identifier: blog
-      name: Newsletters
+      name: Newsletter
       url: posts/
-      weight: 3
-    # "Side Quests" (weight 4) is defined in content/side-quests/_index.md,
-    # so it only shows while that page is published.
+      weight: 5
     - identifier: archives
       name: Archives
       url: archives/
-      weight: 5
+      weight: 6
     - identifier: search
       name: Search
       url: search/
-      weight: 6
+      weight: 7
 
 markup:
   goldmark:
