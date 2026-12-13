@@ -59,6 +59,12 @@ This will fetch the latest changes from the remote theme repository and merge th
 
 ## Deployment
 
-This website is hosted on GitHub Pages. The deployment is automated via a GitHub Actions workflow defined in `.github/workflows/hugo.yaml`.
+This website is hosted on Cloudflare Workers (static assets). Cloudflare's Git integration (Workers Builds) builds and deploys every push to `main`; pushes to other branches get a preview URL. `wrangler.jsonc` says what to serve (`./public`) and on which domains.
 
-**Important:** To ensure the website builds and deploys correctly, you must keep the Hugo version specified in the `.github/workflows/hugo.yaml` file consistent with your local development environment. If you upgrade Hugo locally, you must also update it in the workflow file.
+The build settings live in the Cloudflare dashboard (Worker `abhishekdeshpande-portfolio` → Settings → Build):
+
+- Build command: `git submodule update --init --recursive && hugo --gc --minify`
+- Deploy command: `npx wrangler deploy`
+- Build variable: `HUGO_VERSION`
+
+**Important:** Keep the `HUGO_VERSION` build variable in Cloudflare the same as the Hugo version in `mise.toml`. If you upgrade Hugo locally, update it there too.

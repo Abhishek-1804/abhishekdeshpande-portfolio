@@ -1,5 +1,5 @@
 [tools]
-# Keep in sync with HUGO_VERSION in .github/workflows/hugo.yaml
+# Keep in sync with the HUGO_VERSION build variable in Cloudflare (Workers Builds)
 hugo-extended = "0.171.0"
 
 [tasks.dev]

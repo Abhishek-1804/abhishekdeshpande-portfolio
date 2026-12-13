@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website built with Hugo (v0.158.0+, pinned to 0.171.0 in mise.toml) using the PaperMod theme as a git submodule. The site is deployed to GitHub Pages via automated workflows and is accessible at https://abhishekdp.com.
+This is a personal portfolio website built with Hugo (v0.158.0+, pinned to 0.171.0 in mise.toml) using the PaperMod theme as a git submodule. The site is deployed to Cloudflare Workers (static assets) by Cloudflare's Git integration and is accessible at https://abhishekdp.com.
 
 ## Development Commands
 
@@ -107,16 +107,16 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 
 ## Deployment
 
-The site uses GitHub Actions for automated deployment to GitHub Pages:
-- **Workflow**: `.github/workflows/hugo.yaml`
-- **Hugo Version**: 0.171.0 (extended version); keep in sync with `mise.toml`
-- **Trigger**: Pushes to `main` branch or manual workflow dispatch
-- **Build Process**:
-  1. Checks out repo with submodules
-  2. Builds with Hugo (--gc --minify flags)
-  3. Deploys to GitHub Pages from ./public/
+The site is hosted on Cloudflare Workers as static assets, deployed by Workers Builds (Cloudflare's Git integration):
+- **Config**: `wrangler.jsonc` - Worker name (must match the dashboard project), assets directory `./public`, the 404 page, and the custom domains `abhishekdp.com` and `www.abhishekdp.com`
+- **Build settings**: in the Cloudflare dashboard, not the repo (Worker `abhishekdeshpande-portfolio` → Settings → Build)
+  - Build command: `git submodule update --init --recursive && hugo --gc --minify`
+  - Deploy command: `npx wrangler deploy`
+  - Build variable `HUGO_VERSION` = 0.171.0
+- **Trigger**: Pushes to `main` deploy to production; other branches get a preview URL
+- **Test URL**: https://abhishekdeshpande-portfolio.abhidp55.workers.dev
 
-**Important**: When upgrading Hugo locally, you must update the `HUGO_VERSION` in `.github/workflows/hugo.yaml` to match.
+**Important**: When upgrading Hugo locally (`mise.toml`), update the `HUGO_VERSION` build variable in Cloudflare to match.
 
 ## Content Guidelines
 
