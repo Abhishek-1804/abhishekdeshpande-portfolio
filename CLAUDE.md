@@ -54,7 +54,7 @@ git submodule update --remote --merge
 
 - **static/**: Static assets served directly
   - **me-animated.png**: Profile image (also the link-preview image for the home and About pages)
-  - **og/tech-musings.png**: Link-preview card for posts and the Newsletter page (set in content/posts/_index.md)
+  - **og/tech-musings.png**: Link-preview card for the Newsletter list page (set in content/posts/_index.md); individual posts get their own card (see Link-preview cards below)
   - **posts/**: Assets for blog posts (images, diagrams, etc.)
   - **icons/**: Site icons
   - **favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, safari-pinned-tab.svg**: Tab icons (amber "AD" monogram), at the theme's default names so hugo.yaml needs no `assets` settings
@@ -98,6 +98,12 @@ Buttondown emails subscribers from the blog feed at `/posts/index.xml` (RSS-to-e
 4. `assets/css/extended/writing.css` - Their styling (theme colour variables, same amber accent as Side Quests)
 
 `mainSections` in hugo.yaml is `["posts", "blogs"]`, so Archives lists both.
+
+**Link-preview cards**: Every page in posts/ and blogs/ gets its own og:image/twitter:image, drawn at build time (no outside service):
+1. `layouts/_partials/og-card.html` - Draws the header, a shell prompt, the title (auto-sized and wrapped, up to 4 lines) and date/reading time onto `assets/og/card-base.png` with `images.Text`; published as `/og/<section>/<file>.png`
+2. `assets/og/card-base.png` - The empty terminal-window card (same look as static/og/tech-musings.png); `assets/og/fonts/` - JetBrains Mono (OFL), subset to Latin characters, so emoji in titles are dropped
+3. `layouts/_partials/templates/_funcs/get-page-images.html` - Copy of PaperMod's image picker that returns the card for posts/blogs pages; `layouts/_partials/_funcs/get-page-images.html` points Hugo's built-in copy (used by opengraph.html) at it. Re-check this copy when updating PaperMod
+Other pages keep their images (profile photo, or the section's `images`).
 
 **About Me page**: A custom layout, not the theme's single page:
 1. `layouts/about/single.html` - Hero (photo, current role, intro, Resume button from `params.resume` in hugo.yaml), work timeline, project cards, skills, education, contact

@@ -1,0 +1,4 @@
+{{- /* PaperMod's opengraph.html calls "_funcs/get-page-images", which resolves to Hugo's
+       built-in copy, while twitter_cards.html calls "templates/_funcs/get-page-images".
+       Point both at our version so og:image and twitter:image agree. */ -}}
+{{- return partial "templates/_funcs/get-page-images.html" . }}

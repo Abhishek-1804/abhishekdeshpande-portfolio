@@ -1,0 +1,68 @@
+{{- /* Link-preview card (og:image / twitter:image) for one post in posts/ or blogs/.
+       Draws the page's title onto assets/og/card-base.png (the terminal window from
+       static/og/tech-musings.png, minus its text) at build time and returns the image
+       resource, published as /og/<section>/<file name>.png.
+       JetBrains Mono is monospaced (advance = 0.6 em), so line wrapping is done by
+       character count. Characters the subset font lacks (emoji etc.) are dropped. */ -}}
+{{- $base := resources.Get "og/card-base.png" }}
+{{- $bold := resources.Get "og/fonts/JetBrainsMono-Bold.ttf" }}
+{{- $regular := resources.Get "og/fonts/JetBrainsMono-Regular.ttf" }}
+{{- $amber := "#ffc457" }}
+{{- $text := "#dadadb" }}
+{{- $muted := "#9b9c9d" }}
+{{- $green := "#78c88c" }}
+{{- $left := 122 }}
+{{- $usable := 958 }}{{/* card's inner width: 1080 - 122 */}}
+
+{{- $isNews := eq .Section "posts" }}
+{{- $header := cond $isNews "tech-musings — zsh" "blogs — zsh" }}
+{{- $command := cond $isNews (printf "tech-musings --date %s" (.Date.Format "2006-01-02")) (printf "cat %s.md" .File.ContentBaseName) }}
+
+{{- $title := .Title | plainify | htmlUnescape }}
+{{- $title = replaceRE `[^\x{20}-\x{7E}\x{A0}-\x{FF}\x{2010}-\x{2027}]` "" $title }}
+{{- $title = replaceRE `\s+` " " $title | strings.TrimSpace }}
+
+{{- /* Largest size at which the title fits in 3 lines (4 at the smallest size). */ -}}
+{{- $size := 40 }}
+{{- $lines := slice }}
+{{- range slice 64 56 48 40 }}
+  {{- $try := . }}
+  {{- $max := int (math.Floor (div (float $usable) (mul (float $try) 0.6))) }}
+  {{- $out := slice }}
+  {{- $cur := "" }}
+  {{- range split $title " " }}
+    {{- if eq $cur "" }}
+      {{- $cur = . }}
+    {{- else if le (add (add (strings.RuneCount $cur) 1) (strings.RuneCount .)) $max }}
+      {{- $cur = printf "%s %s" $cur . }}
+    {{- else }}
+      {{- $out = $out | append $cur }}
+      {{- $cur = . }}
+    {{- end }}
+  {{- end }}
+  {{- with $cur }}{{ $out = $out | append . }}{{ end }}
+  {{- $size = $try }}
+  {{- $lines = $out }}
+  {{- if le (len $out) (cond (eq $try 40) 4 3) }}{{ break }}{{ end }}
+{{- end }}
+{{- if gt (len $lines) 4 }}
+  {{- $lines = (first 3 $lines) | append (printf "%s…" (index $lines 3)) }}
+{{- end }}
+
+{{- $filters := slice
+  (images.Text $header (dict "font" $regular "size" 20 "color" "#8f8f92" "x" 200 "y" 84))
+  (images.Text "$" (dict "font" $bold "size" 34 "color" $green "x" $left "y" 152))
+  (images.Text $command (dict "font" $bold "size" 34 "color" $text "x" (add $left 41) "y" 152))
+}}
+{{- $lineHeight := int (mul (float $size) 1.15) }}
+{{- $y := 232 }}
+{{- range $lines }}
+  {{- $filters = $filters | append (images.Text . (dict "font" $bold "size" $size "color" $amber "x" $left "y" $y)) }}
+  {{- $y = add $y $lineHeight }}
+{{- end }}
+{{- $meta := .Date.Format "Jan 2, 2006" }}
+{{- with .ReadingTime }}{{ $meta = printf "%s · %d min read" $meta . }}{{ end }}
+{{- $filters = $filters | append (images.Text $meta (dict "font" $regular "size" 24 "color" $muted "x" $left "y" (add $y 18))) }}
+
+{{- $img := $base | images.Filter $filters | resources.Copy (printf "og/%s/%s.png" .Section .File.ContentBaseName) }}
+{{- return $img }}
