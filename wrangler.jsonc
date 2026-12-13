@@ -14,5 +14,7 @@
   ],
   // Keep the *.workers.dev test URL and per-branch preview URLs.
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Required by `wrangler preview` (branch preview builds). Empty: previews use the top-level settings.
+  "previews": {}
 }
